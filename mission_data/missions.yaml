@@ -126,6 +126,20 @@ missions:
     is_hidden: false
     artifact_label: 送ったフィードバックの内容（一言でOK）
     ogp_image_url: null
+  - slug: submit-opinion-mirai-box
+    title: みらい目安箱でチームみらいに意見を届けよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261204_ol_submit-opinion-mirai-box.png
+    content: |-
+      みらい目安箱は、チームみらいへの意見や提案を届けられる窓口です。政策や活動について感じたこと、「こうしてほしい」という提案を、ぜひご自身の言葉で届けてください。
+
+      <a target="_blank" rel="noopener noreferrer" href="https://box.team-mir.ai/">みらい目安箱を開く</a>
+    difficulty: 3
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 届けた意見の概要
+    ogp_image_url: null
   - slug: give-event-feedback
     title: 参加者アンケートに回答しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20261112_ol_give-event-feedback.png
@@ -217,6 +231,17 @@ missions:
     is_featured: false
     is_hidden: false
     artifact_label: アカウント申請フォームを送信した日（例：11/26）
+    ogp_image_url: null
+  - slug: create-own-ai-interview
+    title: AIインタビューを作成してみよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261126_ol_create-own-ai-interview.png
+    content: 必要な申請と権限付与が済んだら、聞きたいテーマに合わせてAIインタビューを設定し、実際に回答できる状態まで作成しよう。
+    difficulty: 3
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 作成したAIインタビューのタイトル
     ogp_image_url: null
   - slug: host-digital-democracy-event
     title: デジタル民主主義の場を開こう
