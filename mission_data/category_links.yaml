@@ -45,6 +45,8 @@ category_links:
         sort_no: 70
       - mission_slug: feedback-ai-interview
         sort_no: 80
+      - mission_slug: submit-opinion-mirai-box
+        sort_no: 90
       - mission_slug: feedback-mirai-okr
         sort_no: 80
       - mission_slug: check-mirai-gikai
