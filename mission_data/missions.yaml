@@ -140,6 +140,20 @@ missions:
     is_hidden: false
     artifact_label: 届けた意見の概要
     ogp_image_url: null
+  - slug: empathize-mirai-box
+    title: みらい目安箱でみんなの意見に共感しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261204_ol_empathize-mirai-box.png
+    content: |-
+      みらい目安箱に寄せられたみんなの意見を読んで、「たしかに」と思えた意見に共感を送ってみましょう。ほかの人の視点を知ることも、デジタル民主主義の第一歩です。
+
+      <a target="_blank" rel="noopener noreferrer" href="https://box.team-mir.ai/proposals">みんなの声を見る</a>
+    difficulty: 1
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 共感した意見の概要
+    ogp_image_url: null
   - slug: give-event-feedback
     title: 参加者アンケートに回答しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20261112_ol_give-event-feedback.png
