@@ -43,6 +43,8 @@ category_links:
         sort_no: 60
       - mission_slug: submit-opinion-mirai-box
         sort_no: 65
+      - mission_slug: empathize-mirai-box
+        sort_no: 67
       - mission_slug: read-interview-findings
         sort_no: 70
       - mission_slug: feedback-ai-interview
