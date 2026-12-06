@@ -73,6 +73,7 @@ export default async function MissionsByCategory({
 
           {/* 横スクロール領域 */}
           <MissionCardScrollList
+            pcLayout="grid"
             missions={category.missions}
             achievementCountMap={achievementCountMap}
             postingCountMap={postingCountMap}
