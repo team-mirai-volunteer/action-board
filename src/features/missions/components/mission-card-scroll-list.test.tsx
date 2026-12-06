@@ -55,11 +55,38 @@ describe("MissionCardScrollList", () => {
     for (const card of cards) {
       expect(container).toContainElement(card);
       expect(card.parentElement).toHaveClass("shrink-0", "w-[300px]");
+      // 既定（横スクロール）ではPC用のグリッドクラスは付かない
+      expect(card.parentElement).not.toHaveClass("lg:w-auto");
     }
+    expect(cards[0].parentElement?.parentElement).not.toHaveClass("lg:grid");
     expect(
       cards[0].compareDocumentPosition(cards[1]) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+
+  it('pcLayout="grid" のとき、PC（lg 以上）では1行4枚のグリッドで折り返す', () => {
+    render(
+      <MissionCardScrollList
+        pcLayout="grid"
+        missions={[createMission("mission-1"), createMission("mission-2")]}
+        achievementCountMap={new Map()}
+        postingCountMap={new Map()}
+        userAchievementCountMap={new Map()}
+      />,
+    );
+
+    const card = screen.getByTestId("mission-mission-1");
+    // スマホ・タブレットでは幅300px固定、PCではグリッドの列幅に合わせる
+    expect(card.parentElement).toHaveClass(
+      "shrink-0",
+      "w-[300px]",
+      "lg:w-auto",
+    );
+    expect(card.parentElement?.parentElement).toHaveClass(
+      "lg:grid",
+      "lg:grid-cols-4",
+    );
   });
 
   it("達成数はポスティング枚数を優先し、ユーザーの達成回数も渡す", () => {
