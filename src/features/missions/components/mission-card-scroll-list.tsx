@@ -10,8 +10,10 @@ type MissionCardScrollListProps = {
   userAchievementCountMap: Map<string, number>;
 };
 
-// ミッションカード（幅300px）を横スクロールで並べる。
-// トップページの各ミッションセクションで同じカードサイズ・並び方にするための共通部品
+// ミッションカードを並べる共通部品。
+// スマホ・タブレット（lg 未満）では幅300pxのカードを横スクロールで並べ、
+// PC（lg 以上）では横スクロールをやめて1行4枚のグリッドで折り返す。
+// トップページの各ミッションセクションで同じカードサイズ・並び方にするために使う
 export function MissionCardScrollList({
   missions,
   achievementCountMap,
@@ -20,9 +22,9 @@ export function MissionCardScrollList({
 }: MissionCardScrollListProps) {
   return (
     <HorizontalScrollContainer>
-      <div className="flex w-fit gap-4 pl-4 md:pl-0 pr-4 pb-2 pt-4">
+      <div className="flex w-fit gap-4 pl-4 md:pl-0 pr-4 pb-2 pt-4 lg:grid lg:grid-cols-4 lg:w-full lg:pr-10">
         {missions.map((mission) => (
-          <div key={mission.id} className="shrink-0 w-[300px]">
+          <div key={mission.id} className="shrink-0 w-[300px] lg:w-auto">
             <Mission
               mission={mission}
               achievementsCount={getMissionDisplayCount(
