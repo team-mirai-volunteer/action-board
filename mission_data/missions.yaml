@@ -257,6 +257,20 @@ missions:
     is_hidden: false
     artifact_label: 作成したAIインタビューのタイトル
     ogp_image_url: null
+  - slug: collect-event-feedback
+    title: デジタル民主主義の場で参加者アンケートを集めよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261207_ol_collect-event-feedback.png
+    content: |-
+      自分が開いたデジタル民主主義の場で、参加者にアンケートを案内して回答を集めよう。
+
+      <a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSfy1FuvufdJZL6AHqfx4ts5NIRgiJFmUFvgEoSwC_XSkGFsSQ/viewform">参加者アンケートを開く</a>
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: アンケートを回収したイベントID
+    ogp_image_url: null
   - slug: host-digital-democracy-event
     title: デジタル民主主義の場を開こう
     icon_url: /img/mission-icons/actionboard_icon_work_20261119_ol_host-digital-democracy-event.png
