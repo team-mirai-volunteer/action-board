@@ -75,6 +75,8 @@ category_links:
         sort_no: 100
       - mission_slug: host-digital-democracy-event
         sort_no: 10
+      - mission_slug: collect-event-feedback
+        sort_no: 20
       - mission_slug: request-ai-interview-account
         sort_no: 200
       - mission_slug: create-own-ai-interview
