@@ -382,8 +382,13 @@ async function syncMissionMainLinks(
     }
   }
 
+  // 同じミッションのリンクは YAML に書いた順に表示する
+  const sortNoByMission = new Map<string, number>();
+
   for (const link of missionMainLinks) {
     const missionId = missionMap[link.mission_slug];
+    const sortNo = sortNoByMission.get(link.mission_slug) ?? 0;
+    sortNoByMission.set(link.mission_slug, sortNo + 1);
 
     if (!missionId) {
       console.error(`  ❌ Mission not found: ${link.mission_slug}`);
@@ -399,6 +404,7 @@ async function syncMissionMainLinks(
         mission_id: missionId,
         label: link.label,
         link: link.link,
+        sort_no: sortNo,
       });
 
       if (error) {

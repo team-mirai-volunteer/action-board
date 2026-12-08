@@ -31,6 +31,7 @@ type Props = {
       }[]
     | null;
   mainLink: Tables<"mission_main_links"> | null;
+  mainLinks?: Tables<"mission_main_links">[];
 };
 
 export function MissionWithSubmissionHistory({
@@ -42,6 +43,7 @@ export function MissionWithSubmissionHistory({
   missionId,
   preloadedQuizQuestions,
   mainLink,
+  mainLinks,
 }: Props) {
   const [submissions, setSubmissions] =
     useState<SubmissionData[]>(initialSubmissions);
@@ -79,6 +81,13 @@ export function MissionWithSubmissionHistory({
     mission.required_artifact_type === ARTIFACT_TYPES.REFERRAL.key;
 
   // フォームが表示される条件と同じ
+  // 表示するリンクボタン（mainLinks 未指定時は従来どおり mainLink 1件）
+  const allLinks = mainLinks ?? (mainLink ? [mainLink] : []);
+  const linkButtons =
+    mission.required_artifact_type === ARTIFACT_TYPES.LINK_ACCESS.key
+      ? allLinks.slice(1)
+      : allLinks;
+
   const shouldShowGuidanceArrow =
     (!hasReachedUserMaxAchievements ||
       mission.required_artifact_type === ARTIFACT_TYPES.LINK_ACCESS.key) &&
@@ -86,15 +95,20 @@ export function MissionWithSubmissionHistory({
 
   return (
     <>
-      {/* リンクアクセスのボタンは別で表示しているので、ここでは除外 */}
-      {mission.required_artifact_type !== ARTIFACT_TYPES.LINK_ACCESS.key &&
-        mainLink != null && (
-          <MainLinkButton
-            mission={mission}
-            mainLink={mainLink}
-            isDisabled={false}
-          />
-        )}
+      {/* メインリンクはログイン時のみボタンとして表示する。
+          LINK_ACCESS では先頭のリンクが達成用ボタンとして別に表示されるので、ここでは2件目以降を出す */}
+      {linkButtons.length > 0 && (
+        <div className="flex flex-col items-center gap-3">
+          {linkButtons.map((link) => (
+            <MainLinkButton
+              key={link.id}
+              mission={mission}
+              mainLink={link}
+              isDisabled={false}
+            />
+          ))}
+        </div>
+      )}
       {/* フォームと同じ条件で視覚的導線を表示 */}
       {shouldShowGuidanceArrow && <MissionGuidanceArrow />}
       {mission.required_artifact_type === "REFERRAL" &&
