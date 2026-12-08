@@ -60,10 +60,10 @@ export function ProgressBarAnimated({
     <div className={cn("w-full", className)}>
       {showText && (
         <div className="flex justify-between text-sm mb-2">
-          <span>次のレベルまで</span>
+          <span>次のレベルまであと</span>
           <span className="font-bold">
             {Math.round(animatedValue).toLocaleString()} /{" "}
-            {maxValue.toLocaleString()}ポイント
+            {maxValue.toLocaleString()}pt
           </span>
         </div>
       )}

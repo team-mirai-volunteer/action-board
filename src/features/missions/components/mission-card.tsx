@@ -22,6 +22,23 @@ interface MissionProps {
   userAchievementCount: number;
 }
 
+/** ミッションカードに表示する獲得ポイントの文言 */
+function formatMissionPoints(mission: Tables<"missions">): string {
+  const isPerUnit =
+    mission.required_artifact_type === "POSTER" ||
+    mission.required_artifact_type === "POSTING";
+  const base = isPerUnit
+    ? mission.required_artifact_type === "POSTER"
+      ? POSTER_POINTS_PER_UNIT
+      : POSTING_POINTS_PER_UNIT
+    : calculateMissionXp(mission.difficulty);
+  const prefix = isPerUnit ? "1枚あたり" : "";
+  if (mission.is_featured) {
+    return `${prefix}${(base * 2).toLocaleString()}pt（${base.toLocaleString()}pt×2）`;
+  }
+  return `${prefix}${base.toLocaleString()}pt`;
+}
+
 export default function Mission({
   mission,
   achievementsCount,
@@ -75,8 +92,10 @@ export default function Mission({
             <div className="flex items-center">
               <UsersRound className="size-4 mr-2" />
               <span className="text-sm font-medium text-gray-700">
-                みんなで{achievementsCount.toLocaleString()}
-                {mission.required_artifact_type === "POSTING" ? "枚" : "回"}達成
+                みんなの達成
+                {mission.required_artifact_type === "POSTING" ? "枚数" : "回数"}
+                ：{achievementsCount.toLocaleString()}
+                {mission.required_artifact_type === "POSTING" ? "枚" : "回"}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -90,13 +109,7 @@ export default function Mission({
                 className={`${mission.is_featured ? "bg-yellow-300/90 text-black" : ""}`}
               >
                 <span className="text-sm font-medium text-gray-700">
-                  {mission.required_artifact_type === "POSTER"
-                    ? `1枚あたり${POSTER_POINTS_PER_UNIT}`
-                    : mission.required_artifact_type === "POSTING"
-                      ? `1枚あたり${POSTING_POINTS_PER_UNIT}`
-                      : calculateMissionXp(mission.difficulty)}
-                  <span className="">P</span>
-                  {mission.is_featured && <span className="ml-1">x 2</span>}
+                  {formatMissionPoints(mission)}
                 </span>
               </Badge>
             </div>
@@ -121,7 +134,7 @@ export default function Mission({
                   ? "ミッションクリア🎉"
                   : userAchievementCount === 0
                     ? "今すぐチャレンジ🔥"
-                    : "もう一回チャレンジ🔥"}
+                    : "もう一度チャレンジ🔥"}
               </Button>
             </motion.div>
           </Link>

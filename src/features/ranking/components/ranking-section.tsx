@@ -27,7 +27,7 @@ export default async function RankingSection() {
             />
           </CarouselItem>
           <CarouselItem className="pl-0 lg:basis-1/2 lg:pl-4">
-            <RankingTop limit={3} title="全期間トップ3" compact />
+            <RankingTop limit={3} title="全期間のトップ3" compact />
           </CarouselItem>
         </CarouselContent>
         <div className="flex gap-4 justify-center lg:hidden">

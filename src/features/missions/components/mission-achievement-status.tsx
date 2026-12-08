@@ -31,7 +31,7 @@ export default function MissionAchievementStatus({
         ) : (
           <CircleDashed size={14} className="mr-1" />
         )}
-        {userAchievementCount}/{maxAchievementCount}回達成
+        {userAchievementCount}回達成（上限{maxAchievementCount}回）
       </Badge>
     );
   }

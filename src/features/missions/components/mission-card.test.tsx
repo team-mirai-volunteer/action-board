@@ -120,7 +120,7 @@ jest.mock("@/features/missions/components/mission-achievement-status", () => {
     if (maxAchievementCount !== null) {
       return (
         <div data-testid="achievement-status">
-          {userAchievementCount}/{maxAchievementCount}回達成
+          {userAchievementCount}回達成（上限{maxAchievementCount}回）
         </div>
       );
     }
@@ -166,7 +166,7 @@ describe("Mission", () => {
     );
 
     expect(screen.getByText("テストミッション")).toBeInTheDocument();
-    expect(screen.getByText("みんなで10回達成")).toBeInTheDocument();
+    expect(screen.getByText("みんなの達成回数：10回")).toBeInTheDocument();
     expect(screen.getByText("今すぐチャレンジ🔥")).toBeInTheDocument();
   });
 
@@ -205,7 +205,7 @@ describe("Mission", () => {
       />,
     );
 
-    expect(screen.getByText("もう一回チャレンジ🔥")).toBeInTheDocument();
+    expect(screen.getByText("もう一度チャレンジ🔥")).toBeInTheDocument();
   });
 
   it("アイコンURLがnullの場合はフォールバック画像を使用", () => {
@@ -232,7 +232,7 @@ describe("Mission", () => {
       />,
     );
 
-    expect(screen.getByText("みんなで0回達成")).toBeInTheDocument();
+    expect(screen.getByText("みんなの達成回数：0回")).toBeInTheDocument();
   });
 
   it("ポスティングミッションでは枚数表示になる", () => {
@@ -251,7 +251,7 @@ describe("Mission", () => {
 
     const formattedCount = (30000).toLocaleString();
     expect(
-      screen.getByText(`みんなで${formattedCount}枚達成`),
+      screen.getByText(`みんなの達成枚数：${formattedCount}枚`),
     ).toBeInTheDocument();
   });
 

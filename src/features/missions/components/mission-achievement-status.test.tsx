@@ -11,7 +11,7 @@ describe("MissionAchievementStatus", () => {
       />,
     );
 
-    expect(screen.getByText("2/5回達成")).toBeInTheDocument();
+    expect(screen.getByText("2回達成（上限5回）")).toBeInTheDocument();
   });
 
   it("最大達成回数に達した場合は完了メッセージが表示される", () => {
@@ -47,7 +47,7 @@ describe("MissionAchievementStatus", () => {
       />,
     );
 
-    expect(screen.getByText("0/3回達成")).toBeInTheDocument();
+    expect(screen.getByText("0回達成（上限3回）")).toBeInTheDocument();
   });
 
   it("最大達成回数が0の場合でも正常に動作する", () => {

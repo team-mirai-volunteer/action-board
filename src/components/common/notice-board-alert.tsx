@@ -33,7 +33,7 @@ export default function NoticeBoardAlert() {
           <div className="flex-1 min-w-0">
             <span className="wrap-break-word text-sm">
               <strong>
-                デジタル民主主義に参加できるミッションが増えました！
+                デジタル民主主義の取り組みに参加できるミッションが増えました！
               </strong>
               <br />
               AIインタビューに答える、イベントに参加する、自分で場を開く。自分に合ったミッションから始めてみましょう。

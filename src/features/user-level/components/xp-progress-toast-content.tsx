@@ -110,7 +110,7 @@ export function XpProgressToastContent({
       <div className="p-6">
         <div className="text-center mb-4">
           <h3 className="text-lg font-bold text-gray-800 mb-2">
-            {xpGained}ポイント獲得しました！
+            {xpGained}pt獲得しました！
           </h3>
         </div>
 
@@ -136,7 +136,7 @@ export function XpProgressToastContent({
           <div className="text-xs text-gray-500">
             レベル {currentLevel}
             {showFinalState && (
-              <span> • 次のレベルまで{pointsToNextLevel}ポイント🔥</span>
+              <span> • 次のレベルまであと{pointsToNextLevel}pt🔥</span>
             )}
           </div>
         </div>
