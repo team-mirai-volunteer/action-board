@@ -1102,3 +1102,190 @@ missions:
     is_hidden: true
     artifact_label: ポスター掲示情報
     ogp_image_url: null
+  - slug: x-reply
+    title: Xでチームみらいの投稿に返信しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-x.svg
+    content: "<a href=\"https://x.com/team_mirai_jp\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式X</a>やチームみらい関連の投稿に、感想や応援の一言を返信してみよう。「共感した」「もっと知りたい」など短い一言でも大歓迎。返信が増えると投稿がより多くの人に届きます。"
+    difficulty: 2
+    required_artifact_type: LINK
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 返信した投稿のURL
+    ogp_image_url: null
+  - slug: x-quote
+    title: 自分の言葉を添えて引用ポストしよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-x.svg
+    content: "<a href=\"https://x.com/team_mirai_jp\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式X</a>やチームみらい関連の投稿を、自分の言葉を添えて引用ポストしよう。「ここが良かった」「自分はこう思う」など、あなたの視点を一言添えるだけで、投稿が新しい人に届きます。"
+    difficulty: 2
+    required_artifact_type: LINK
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 引用ポストのURL
+    ogp_image_url: null
+  - slug: x-share
+    title: Xの投稿をLINEやDMで共有しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-x.svg
+    content: "<a href=\"https://x.com/team_mirai_jp\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式X</a>やチームみらい関連の投稿を、興味のありそうな友人や家族に共有しよう。投稿の「共有」からリンクをコピーして、LINEやDMで送ったり、グループで紹介したりしてみてください。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 共有した投稿のURLと共有した方法（例：LINEで友人に送った）
+    ogp_image_url: null
+  - slug: follow-radio-x
+    title: チみラジ公式Xをフォローしよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-x.svg
+    content: "チームみらいのポッドキャスト「チみラジ」の<a href=\"https://x.com/teammirai_radio\" target=\"_blank\" rel=\"noopener noreferrer\">チみラジ公式X</a>をフォローしよう。新しいエピソードの配信情報や、収録の裏話が届きます。"
+    difficulty: 1
+    required_artifact_type: TEXT
+    max_achievement_count: 1
+    is_featured: false
+    is_hidden: false
+    artifact_label: あなたのXアカウント名
+    ogp_image_url: null
+  - slug: youtube-subscribe-marumie
+    title: YouTube「まる見えチャンネル」を登録しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
+    content: "政治のお金や活動の中身を「まる見え」にして届ける<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    difficulty: 1
+    required_artifact_type: TEXT
+    max_achievement_count: 1
+    is_featured: false
+    is_hidden: false
+    artifact_label: あなたのYouTubeアカウント名
+    ogp_image_url: null
+  - slug: youtube-subscribe-1oku
+    title: YouTube「1億人の事情」を登録しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
+    content: "さまざまな立場の人の「事情」に耳を傾ける<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    difficulty: 1
+    required_artifact_type: TEXT
+    max_achievement_count: 1
+    is_featured: false
+    is_hidden: false
+    artifact_label: あなたのYouTubeアカウント名
+    ogp_image_url: null
+  - slug: youtube-share
+    title: YouTube動画を紹介・共有しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
+    content: "気に入ったチームみらいのYouTube動画を、ほかの人にも届けよう。<a href=\"https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q\" target=\"_blank\" rel=\"noopener noreferrer\">公式チャンネル</a>・<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>・<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>、どのチャンネルの動画でもOKです。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 紹介した動画のURLと共有した方法（例：Xで見どころを添えて投稿）
+    ogp_image_url: null
+  - slug: follow-instagram
+    title: 公式Instagramをフォローしよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_instagram-like.svg
+    content: "<a href=\"https://www.instagram.com/team_mirai_jp/\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式Instagram</a>をフォローしよう。活動の様子やイベントの写真、リール動画などを投稿しています。"
+    difficulty: 1
+    required_artifact_type: TEXT
+    max_achievement_count: 1
+    is_featured: false
+    is_hidden: false
+    artifact_label: あなたのInstagramアカウント名
+    ogp_image_url: null
+  - slug: instagram-comment
+    title: Instagramの投稿にコメントしよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_instagram-like.svg
+    content: "<a href=\"https://www.instagram.com/team_mirai_jp/\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式Instagram</a>の投稿やリールに、感想や応援のコメントを残そう。短い一言でも大歓迎です。"
+    difficulty: 2
+    required_artifact_type: LINK
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: コメントした投稿のURL
+    ogp_image_url: null
+  - slug: instagram-save
+    title: Instagramの投稿を保存しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_instagram-like.svg
+    content: "<a href=\"https://www.instagram.com/team_mirai_jp/\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式Instagram</a>の投稿やリールで、あとで見返したいものを「保存」しよう。保存はInstagramのおすすめにも影響するので、応援になります。"
+    difficulty: 1
+    required_artifact_type: LINK
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 保存した投稿のURL
+    ogp_image_url: null
+  - slug: instagram-share
+    title: Instagramの投稿をストーリーズやDMで紹介しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_instagram-like.svg
+    content: "<a href=\"https://www.instagram.com/team_mirai_jp/\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式Instagram</a>の良かった投稿やリールを、ストーリーズで紹介したり、友人にDMで送ったりしてみよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 紹介した投稿のURLと共有した方法（例：ストーリーズで紹介、DMで送った）
+    ogp_image_url: null
+  - slug: podcast-follow
+    title: チみラジをフォローしよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261208_ol_podcast.png
+    content: "チームみらいのポッドキャスト「チみラジ」を、いつも使っているアプリでフォロー（番組登録）しよう。<a href=\"https://linktr.ee/teammirai_radio\" target=\"_blank\" rel=\"noopener noreferrer\">チみラジ（各ポッドキャストアプリへのリンク）</a>から Spotify・Apple Podcasts・Amazon Music を選べます。"
+    difficulty: 1
+    required_artifact_type: TEXT
+    max_achievement_count: 1
+    is_featured: false
+    is_hidden: false
+    artifact_label: フォローしたアプリ名（Spotify / Apple Podcasts / Amazon Music など）
+    ogp_image_url: null
+  - slug: podcast-review
+    title: チみラジに評価・レビューを書こう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261208_ol_podcast.png
+    content: "「チみラジ」を聴いたら、アプリで評価やレビューを書いてみよう。評価やレビューは番組がより多くの人に見つけてもらうための大きな力になります。<a href=\"https://linktr.ee/teammirai_radio\" target=\"_blank\" rel=\"noopener noreferrer\">チみラジ（各ポッドキャストアプリへのリンク）</a>"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: 1
+    is_featured: false
+    is_hidden: false
+    artifact_label: レビューを書いたアプリ名と内容（一言でOK）
+    ogp_image_url: null
+  - slug: podcast-share
+    title: チみラジのおすすめ回を紹介しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261208_ol_podcast.png
+    content: "「チみラジ」で面白かった回を、ほかの人にも紹介しよう。エピソードのリンクをコピーして、Xで感想を添えて投稿したり、LINEで友人に送ったりしてみてください。<a href=\"https://linktr.ee/teammirai_radio\" target=\"_blank\" rel=\"noopener noreferrer\">チみラジ（各ポッドキャストアプリへのリンク）</a>"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 紹介した回のURLと共有した方法
+    ogp_image_url: null
+  - slug: tiktok-share
+    title: TikTok動画を紹介・共有しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-tiktok.svg
+    content: "<a href=\"https://www.tiktok.com/@team_mirai_jp\" target=\"_blank\" rel=\"noopener noreferrer\">チームみらい公式TikTok</a>やチームみらい関連の動画で良かったものを、ほかの人にも届けよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 紹介した動画のURLと共有した方法
+    ogp_image_url: null
+  - slug: threads-share
+    title: Threadsの投稿を紹介・共有しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-anno-threads.svg
+    content: "Threadsでチームみらい関連の良かった投稿を、ほかの人にも届けよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。<br><br><a href=\"https://www.threads.com/search?q=%23チームみらい\" target=\"_blank\" rel=\"noopener noreferrer\">「#チームみらい」で検索</a>"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 紹介した投稿のURLと共有した方法
+    ogp_image_url: null
+  - slug: note-share
+    title: noteの記事を紹介・共有しよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-note.svg
+    content: "noteでチームみらい関連の良かった記事を、ほかの人にも届けよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。<br><br><a href=\"https://note.com/search?q=チームみらい\" target=\"_blank\" rel=\"noopener noreferrer\">「チームみらい」で検索</a>"
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 紹介した記事のURLと共有した方法
+    ogp_image_url: null
