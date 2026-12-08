@@ -20,8 +20,8 @@ categories:
     sort_no: 50
     category_kbn: DEFAULT
   - slug: follow-teammirai
-    title: チームみらいをフォローしよう
-    sort_no: 100
+    title: LINEで応援しよう
+    sort_no: 890
     category_kbn: DEFAULT
   - slug: learn-about-teammirai
     title: チームみらいのことを知ろう
