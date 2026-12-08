@@ -58,11 +58,11 @@ export default function Mission({
     : null;
 
   return (
-    <article>
-      <Card className="@container/card">
+    <article className="h-full">
+      <Card className="@container/card h-full flex flex-col">
         <CardHeader className="relative">
           <div className="flex items-center gap-4">
-            <div className="flex flex-col items-center justify-center">
+            <div className="flex flex-col items-center justify-center w-20 shrink-0">
               <div className="w-20 h-20 rounded-full p-[3px]">
                 <div className="flex items-center justify-center w-full h-full rounded-full bg-white">
                   <MissionIcon src={iconUrl} alt={mission.title} size="md" />
@@ -87,7 +87,7 @@ export default function Mission({
           </div>
         </CardHeader>
 
-        <CardFooter className="flex flex-col items-stretch gap-6">
+        <CardFooter className="flex flex-col items-stretch gap-6 mt-auto">
           <div className="flex flex-col items-start gap-1.5">
             <div className="flex items-center">
               <UsersRound className="size-4 mr-2" />
