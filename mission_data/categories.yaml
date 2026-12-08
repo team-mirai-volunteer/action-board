@@ -36,8 +36,8 @@ categories:
     sort_no: 400
     category_kbn: DEFAULT
   - slug: share-and-spread
-    title: 発信・拡散しよう
-    sort_no: 500
+    title: デジタル民主主義の場に誘う・伝える
+    sort_no: 25
     category_kbn: DEFAULT
   - slug: local-activities
     title: 地域で活動しよう
