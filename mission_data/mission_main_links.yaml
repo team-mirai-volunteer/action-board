@@ -62,3 +62,189 @@ mission_main_links:
   - mission_slug: watch-anno-welcome-message
     label: ウェルカムメッセージを見る
     link: https://youtu.be/3PFAAYKz_70
+  - mission_slug: answer-ai-interview
+    label: 募集中のAIインタビューを見る
+    link: https://interview.team-mir.ai/
+  - mission_slug: try-rcv
+    label: 「みんなのRCV」を開く
+    link: https://rcv.team-mir.ai/
+  - mission_slug: read-interview-findings
+    label: 公開された結果を見る
+    link: https://interview.team-mir.ai/
+  - mission_slug: feedback-ai-interview
+    label: フィードバックフォームを開く
+    link: https://interview.team-mir.ai/interview/ai-interview-feedback
+  - mission_slug: submit-opinion-mirai-box
+    label: みらい目安箱を開く
+    link: https://box.team-mir.ai/
+  - mission_slug: empathize-mirai-box
+    label: みんなの声を見る
+    link: https://box.team-mir.ai/proposals
+  - mission_slug: give-event-feedback
+    label: 参加後アンケートを開く
+    link: https://docs.google.com/forms/d/e/1FAIpQLSfy1FuvufdJZL6AHqfx4ts5NIRgiJFmUFvgEoSwC_XSkGFsSQ/viewform
+  - mission_slug: feedback-mirai-marumie-seijishikin
+    label: みらい まる見え政治資金を見る
+    link: https://marumie.team-mir.ai/o/team-mirai
+  - mission_slug: feedback-mirai-okr
+    label: OKRを見る
+    link: https://okr.team-mir.ai/
+  - mission_slug: watch-host-guidance
+    label: 体験会の開き方の資料を見る
+    link: https://drive.google.com/file/d/1bAzXijPLmTZbXZ3yO5_HhtM8fkqDbAso/view
+  - mission_slug: collect-event-feedback
+    label: 参加者アンケートを開く
+    link: https://docs.google.com/forms/d/e/1FAIpQLSfy1FuvufdJZL6AHqfx4ts5NIRgiJFmUFvgEoSwC_XSkGFsSQ/viewform
+  - mission_slug: add-line-friend
+    label: LINE公式アカウントを友だちに追加する
+    link: https://line.me/R/ti/p/@465hhyop?oat_content=url&ts=05062204
+  - mission_slug: follow-teammirai-x
+    label: チームみらい公式Xを開く
+    link: https://x.com/team_mirai_jp
+  - mission_slug: follow-teammirai-tiktok
+    label: チームみらい公式TikTokを開く
+    link: https://www.tiktok.com/@team_mirai_jp
+  - mission_slug: youtube-subscribe
+    label: 公式YouTubeチャンネルを開く
+    link: https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q?si=iVd31cFccDfsEvL0
+  - mission_slug: follow-note
+    label: チームみらい公式noteを開く
+    link: https://note.com/team_mirai_jp
+  - mission_slug: follow-anno-threads
+    label: チームみらい公式Threadsを開く
+    link: https://www.threads.com/@team_mirai_jp
+  - mission_slug: threads-like
+    label: Threadsで「#チームみらい」を検索する
+    link: https://www.threads.com/search?q=%23チームみらい
+  - mission_slug: referral
+    label: チームみらい紹介PDF（ビラ）を開く
+    link: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/assets//magazine_1.pdf
+  - mission_slug: referral
+    label: おすすめコンテンツ集を開く
+    link: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/assets//contents_list_1.1.pdf
+  - mission_slug: github-pull-request
+    label: チームみらいのSlackに参加する
+    link: https://team-mirai.notion.site/Slack-25bf6f56bae1807582edde6f29562d0b
+  - mission_slug: youtube-watch
+    label: 公式チャンネルを見る
+    link: https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q
+  - mission_slug: youtube-watch
+    label: まる見えチャンネルを見る
+    link: https://www.youtube.com/@team_mirai_marumie
+  - mission_slug: youtube-watch
+    label: 1億人の事情を見る
+    link: https://www.youtube.com/@1okuJP
+  - mission_slug: youtube-like
+    label: 公式チャンネルを見る
+    link: https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q
+  - mission_slug: youtube-like
+    label: まる見えチャンネルを見る
+    link: https://www.youtube.com/@team_mirai_marumie
+  - mission_slug: youtube-like
+    label: 1億人の事情を見る
+    link: https://www.youtube.com/@1okuJP
+  - mission_slug: youtube-like
+    label: YouTubeで「チームみらい」を検索する
+    link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
+  - mission_slug: instagram-like
+    label: Instagramで「#チームみらい」を検索する
+    link: https://www.instagram.com/explore/tags/チームみらい/
+  - mission_slug: x-like
+    label: Xで「#チームみらい」を検索する
+    link: https://x.com/search?q=%23チームみらい
+  - mission_slug: note-like
+    label: noteで「チームみらい」を検索する
+    link: https://note.com/search?q=チームみらい
+  - mission_slug: tiktok-like
+    label: TikTokで「#チームみらい」を検索する
+    link: https://www.tiktok.com/tag/チームみらい
+  - mission_slug: youtube-comment
+    label: 公式チャンネルを見る
+    link: https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q
+  - mission_slug: youtube-comment
+    label: まる見えチャンネルを見る
+    link: https://www.youtube.com/@team_mirai_marumie
+  - mission_slug: youtube-comment
+    label: 1億人の事情を見る
+    link: https://www.youtube.com/@1okuJP
+  - mission_slug: youtube-comment
+    label: YouTubeで「チームみらい」を検索する
+    link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
+  - mission_slug: youtube-comment-reaction
+    label: 公式チャンネルを見る
+    link: https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q
+  - mission_slug: youtube-comment-reaction
+    label: まる見えチャンネルを見る
+    link: https://www.youtube.com/@team_mirai_marumie
+  - mission_slug: youtube-comment-reaction
+    label: 1億人の事情を見る
+    link: https://www.youtube.com/@1okuJP
+  - mission_slug: youtube-comment-reaction
+    label: YouTubeで「チームみらい」を検索する
+    link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
+  - mission_slug: tiktok-comment
+    label: チームみらい公式TikTokを開く
+    link: https://www.tiktok.com/@team_mirai_jp
+  - mission_slug: tiktok-comment-reaction
+    label: チームみらい公式TikTokを開く
+    link: https://www.tiktok.com/@team_mirai_jp
+  - mission_slug: tiktok-comment-reaction
+    label: TikTokで「#チームみらい」を検索する
+    link: https://www.tiktok.com/tag/%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
+  - mission_slug: x-reply
+    label: チームみらい公式Xを開く
+    link: https://x.com/team_mirai_jp
+  - mission_slug: x-quote
+    label: チームみらい公式Xを開く
+    link: https://x.com/team_mirai_jp
+  - mission_slug: x-share
+    label: チームみらい公式Xを開く
+    link: https://x.com/team_mirai_jp
+  - mission_slug: follow-radio-x
+    label: チみラジ公式Xを開く
+    link: https://x.com/teammirai_radio
+  - mission_slug: youtube-subscribe-marumie
+    label: まる見えチャンネルを見る
+    link: https://www.youtube.com/@team_mirai_marumie
+  - mission_slug: youtube-subscribe-1oku
+    label: 1億人の事情を見る
+    link: https://www.youtube.com/@1okuJP
+  - mission_slug: youtube-share
+    label: 公式チャンネルを見る
+    link: https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q
+  - mission_slug: youtube-share
+    label: まる見えチャンネルを見る
+    link: https://www.youtube.com/@team_mirai_marumie
+  - mission_slug: youtube-share
+    label: 1億人の事情を見る
+    link: https://www.youtube.com/@1okuJP
+  - mission_slug: follow-instagram
+    label: チームみらい公式Instagramを開く
+    link: https://www.instagram.com/team_mirai_jp/
+  - mission_slug: instagram-comment
+    label: チームみらい公式Instagramを開く
+    link: https://www.instagram.com/team_mirai_jp/
+  - mission_slug: instagram-save
+    label: チームみらい公式Instagramを開く
+    link: https://www.instagram.com/team_mirai_jp/
+  - mission_slug: instagram-share
+    label: チームみらい公式Instagramを開く
+    link: https://www.instagram.com/team_mirai_jp/
+  - mission_slug: podcast-follow
+    label: チみラジを開く（各ポッドキャストアプリ）
+    link: https://linktr.ee/teammirai_radio
+  - mission_slug: podcast-review
+    label: チみラジを開く（各ポッドキャストアプリ）
+    link: https://linktr.ee/teammirai_radio
+  - mission_slug: podcast-share
+    label: チみラジを開く（各ポッドキャストアプリ）
+    link: https://linktr.ee/teammirai_radio
+  - mission_slug: tiktok-share
+    label: チームみらい公式TikTokを開く
+    link: https://www.tiktok.com/@team_mirai_jp
+  - mission_slug: threads-share
+    label: Threadsで「#チームみらい」を検索する
+    link: https://www.threads.com/search?q=%23チームみらい
+  - mission_slug: note-share
+    label: noteで「チームみらい」を検索する
+    link: https://note.com/search?q=チームみらい

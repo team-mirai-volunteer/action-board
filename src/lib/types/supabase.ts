@@ -237,6 +237,7 @@ export type Database = {
           label: string;
           link: string;
           mission_id: string;
+          sort_no: number;
           updated_at: string;
         };
         Insert: {
@@ -245,6 +246,7 @@ export type Database = {
           label: string;
           link: string;
           mission_id: string;
+          sort_no?: number;
           updated_at?: string;
         };
         Update: {
@@ -253,27 +255,28 @@ export type Database = {
           label?: string;
           link?: string;
           mission_id?: string;
+          sort_no?: number;
           updated_at?: string;
         };
         Relationships: [
           {
             foreignKeyName: "mission_main_links_mission_id_fkey";
             columns: ["mission_id"];
-            isOneToOne: true;
+            isOneToOne: false;
             referencedRelation: "mission_achievement_count_view";
             referencedColumns: ["mission_id"];
           },
           {
             foreignKeyName: "mission_main_links_mission_id_fkey";
             columns: ["mission_id"];
-            isOneToOne: true;
+            isOneToOne: false;
             referencedRelation: "mission_category_view";
             referencedColumns: ["mission_id"];
           },
           {
             foreignKeyName: "mission_main_links_mission_id_fkey";
             columns: ["mission_id"];
-            isOneToOne: true;
+            isOneToOne: false;
             referencedRelation: "missions";
             referencedColumns: ["id"];
           },

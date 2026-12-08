@@ -139,6 +139,7 @@ export default async function MissionPage({ params, searchParams }: Props) {
     userAchievementCountMap,
     referralCode,
     mainLink,
+    mainLinks,
     allCategoryMissions,
   } = pageData;
 
@@ -203,6 +204,7 @@ export default async function MissionPage({ params, searchParams }: Props) {
                 missionId={mission.id}
                 preloadedQuizQuestions={quizQuestions}
                 mainLink={mainLink}
+                mainLinks={mainLinks}
               />
             </Suspense>
             {/* ミッションの達成回数が無制限の場合のみ、ユーザーのランキングを表示 */}
