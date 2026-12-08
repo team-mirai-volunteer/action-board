@@ -53,23 +53,31 @@ categories:
     category_kbn: DEFAULT
   - slug: support-on-youtube
     title: YouTubeで応援しよう
-    sort_no: 900
+    sort_no: 910
+    category_kbn: DEFAULT
+  - slug: support-on-instagram
+    title: Instagramで応援しよう
+    sort_no: 920
+    category_kbn: DEFAULT
+  - slug: support-on-podcast
+    title: ポッドキャスト「チみラジ」を応援しよう
+    sort_no: 930
     category_kbn: DEFAULT
   - slug: support-on-tiktok
     title: TikTokで応援しよう
-    sort_no: 1000
+    sort_no: 940
     category_kbn: DEFAULT
   - slug: support-on-x
     title: Xで応援しよう
-    sort_no: 1100
+    sort_no: 900
     category_kbn: DEFAULT
   - slug: support-on-note
     title: noteで応援しよう
-    sort_no: 1200
+    sort_no: 960
     category_kbn: DEFAULT
   - slug: support-on-threads
     title: Threadsで応援しよう
-    sort_no: 1250
+    sort_no: 950
     category_kbn: DEFAULT
   - slug: create-and-support
     title: 作って応援しよう
