@@ -25,7 +25,10 @@ export default function MissionAchievementStatus({
     const isPartiallyComplete = userAchievementCount > 0;
 
     return (
-      <Badge variant="outline" className="text-xxs px-2 bg-white -mt-3">
+      <Badge
+        variant="outline"
+        className="text-xxs px-2 bg-white -mt-3 whitespace-nowrap"
+      >
         {isPartiallyComplete ? (
           <CheckIcon size={14} className="mr-1" />
         ) : (
