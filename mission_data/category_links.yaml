@@ -179,8 +179,6 @@ category_links:
         sort_no: 400
       - mission_slug: youtube-comment-reaction
         sort_no: 500
-      - mission_slug: youtube-clip
-        sort_no: 600
       - mission_slug: share-vstudio-video
         sort_no: 700
       - mission_slug: youtube-subscribe-marumie
@@ -219,6 +217,8 @@ category_links:
         sort_no: 300
   - category_slug: create-and-support
     missions:
+      - mission_slug: youtube-clip
+        sort_no: 100
       - mission_slug: propose-manifest-idobata
         sort_no: 200
       - mission_slug: github-pull-request

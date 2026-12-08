@@ -1149,7 +1149,7 @@ missions:
   - slug: youtube-subscribe-marumie
     title: YouTube「まる見えチャンネル」を登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "政治のお金や活動の中身を「まる見え」にして届ける<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    content: "政党の一番大事な会議を「まる見え」に。党内で何が話し合われたのか、会議の録画をノーカット・ノー編集でそのまま公開し、「政治をオープンにする」を自ら実践するチャンネルです。<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -1160,7 +1160,7 @@ missions:
   - slug: youtube-subscribe-1oku
     title: YouTube「1億人の事情」を登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "さまざまな立場の人の「事情」に耳を傾ける<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    content: "1億人いれば、1億通りの事情がある。一人の話を聞き、その人の目から世界を見てみる。一人ひとりの声から、まだ知らない世界を見つけていくチャンネルです（Supported by チームみらい）。<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
