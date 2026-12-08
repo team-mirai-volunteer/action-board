@@ -8,9 +8,7 @@ test.describe("アクションボード（Web版）のe2eテスト", () => {
     await expect(
       signedInPage
         .locator("section")
-        .getByText(
-          "テストユーザーLV.1東京都0 ポイント次のレベルまで40ポイント",
-        ),
+        .getByText("テストユーザーLv.1東京都0pt次のレベルまであと40pt"),
     ).toBeVisible({ timeout: 10000 });
     await expect(
       signedInPage.getByRole("link", {
@@ -227,9 +225,7 @@ test.describe("アクションボード（Web版）のe2eテスト", () => {
     await expect(
       signedInPage
         .locator("section")
-        .getByText(
-          "テストユーザーLV.9東京都800 ポイント次のレベルまで100ポイント",
-        ),
+        .getByText("テストユーザーLv.9東京都800pt次のレベルまであと100pt"),
     ).toBeVisible({ timeout: 10000 });
 
     await signedInPage.goto("/ranking");
@@ -246,7 +242,7 @@ test.describe("アクションボード（Web版）のe2eテスト", () => {
     // ミッション取消後のポイントの変動を確認
     await signedInPage.goto("/");
     await signedInPage
-      .getByRole("button", { name: "もう一回チャレンジ" })
+      .getByRole("button", { name: "もう一度チャレンジ" })
       .first()
       .click();
     await expect(signedInPage).toHaveURL(/\/missions\/[^/]+$/, {
@@ -269,9 +265,7 @@ test.describe("アクションボード（Web版）のe2eテスト", () => {
     await expect(
       signedInPage
         .locator("section")
-        .getByText(
-          "テストユーザーLV.1東京都0 ポイント次のレベルまで40ポイント",
-        ),
+        .getByText("テストユーザーLv.1東京都0pt次のレベルまであと40pt"),
     ).toBeVisible({ timeout: 10000 });
   });
 

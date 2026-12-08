@@ -59,7 +59,7 @@ missions:
     artifact_label: リポストした投稿のURL
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//19_x_repost.png
   - slug: read-manifest
-    title: チームみらいのマニフェストをみてみよう！
+    title: チームみらいのマニフェストを見てみよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_read-manifest.svg
     content: チームみらいのマニフェストは、ウェブサイトから手軽に読むことができます。チームみらいの考える政治や政策について知ろう！
     difficulty: 2
@@ -113,7 +113,7 @@ missions:
     artifact_label: 回答を見たテーマ名
     ogp_image_url: null
   - slug: feedback-ai-interview
-    title: AIインタビューの機能フィードバックをしよう
+    title: AIインタビューの機能について意見を伝えよう
     icon_url: /img/mission-icons/actionboard_icon_work_20261124_ol_feedback-ai-interview.png
     content: |-
       AIインタビューに回答してみて、使いにくかったところや「こんな機能があったらいいのに」と感じたことを伝えましょう。画面の見づらさや質問の流れなど、気づいたことは何でも歓迎です。
@@ -202,7 +202,7 @@ missions:
     is_hidden: false
     ogp_image_url: null
   - slug: feedback-mirai-okr
-    title: OKRを見て気づいたことや意見を伝えよう
+    title: 目標と成果指標（OKR）を見て、気づいたことや意見を伝えよう
     icon_url: /img/mission-icons/actionboard_icon_work_20261119_ol_feedback-mirai-okr.png
     content: |-
       チームみらいが何を目指し、どこまで進んでいるかをまとめた<a target="_blank" rel="noopener noreferrer" href="https://okr.team-mir.ai/">OKR</a>を見てみて、気づいたことや「ここがわかりにくい」「もっとこうしてほしい」という意見を伝えましょう。
@@ -258,7 +258,7 @@ missions:
     artifact_label: 作成したAIインタビューのタイトル
     ogp_image_url: null
   - slug: collect-event-feedback
-    title: デジタル民主主義の場で参加者アンケートを集めよう
+    title: デジタル民主主義の場で、参加者アンケートの回答を集めよう
     icon_url: /img/mission-icons/actionboard_icon_work_20261207_ol_collect-event-feedback.png
     content: |-
       自分が開いたデジタル民主主義の場で、参加者にアンケートを案内して回答を集めよう。
@@ -294,7 +294,7 @@ missions:
     artifact_label: 提案したページのURL
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//9_propose_manifest_policy.png
   - slug: add-supporter-line-friend
-    title: サポーター公式LINEに入ろう
+    title: サポーター向けLINE公式アカウントを友だちに追加しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_add-line-friend.svg
     content: |-
       全体向けのイベントの案内、協力依頼など、基本的にサポーター向け情報はサポーター公式LINEから発信しています。ぜひご登録ください。
@@ -306,7 +306,7 @@ missions:
     artifact_label: あなたのLINEアカウント名
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//7_add_official_line.png
   - slug: add-line-friend
-    title: 公式LINEアカウントと友達になろう
+    title: LINE公式アカウントを友だちに追加しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_add-line-friend.svg
     content: <a href="https://line.me/R/ti/p/@465hhyop?oat_content=url&ts=05062204" target="_blank" rel="noopener noreferrer">チームみらいのLINEアカウント</a>を友達に追加して、最新情報をLINEでサクッと受け取ろう。イベント情報や動画の更新もLINEでお届けします。登録しておくと見逃しがありません！
     difficulty: 1
@@ -389,7 +389,7 @@ missions:
     artifact_label: あなたのXアカウント名
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//5_follow_anno_x.png
   - slug: youtube-subscribe
-    title: 公式YouTubeチャンネルを登録しよう
+    title: 公式YouTubeチャンネルに登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
     content: AIや政治の話をもっとわかりやすく。<a href="https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q?si=iVd31cFccDfsEvL0" target="_blank" rel="noopener noreferrer">チームみらいの公式YouTubeチャンネル</a>を登録して、政策解説、候補者のトーク、生配信アーカイブなど、多彩な動画をチェックしよう！難しそうな話題もわかりやすく解説しています。
     difficulty: 1
@@ -400,7 +400,7 @@ missions:
     artifact_label: あなたのYouTubeアカウント名
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//8_subscribe_official_youtube.png
   - slug: join-purpose-openchat
-    title: サポーター目的別LINEオープンチャットに入ろう
+    title: サポーター目的別のLINEオープンチャットに参加しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_join-purpose-openchat.svg
     content: あなたの得意や関心にあわせて、チームみらいの<a href="https://silent-tent-c92.notion.site/1f9f6f56bae1802aa4e9ff90f1308062" target="_blank" rel="noopener noreferrer">目的別LINEオープンチャット</a>に参加しよう！ ポスター掲示、SNS発信、マニフェスト改善、動画の切り抜きなど、テーマごとのチャットで、仲間とつながって活動を深められます。
     difficulty: 1
@@ -433,7 +433,7 @@ missions:
     artifact_label: あなたのThreadsアカウント名
     ogp_image_url: null
   - slug: threads-like
-    title: Threads でチームみらい投稿に♡をつけよう
+    title: Threadsでチームみらいの投稿に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_threads-like.svg
     content: チームみらい関連のThreads投稿を見つけて「いいね」で応援しましょう！<br><br><a href="https://www.threads.com/search?q=%23チームみらい" target="_blank" rel="noopener noreferrer">「#チームみらい」で検索</a>
     difficulty: 1
@@ -444,7 +444,7 @@ missions:
     artifact_label: 投稿のURL
     ogp_image_url: null
   - slug: threads-post
-    title: Threads でチームみらいに関する投稿をしよう
+    title: Threadsでチームみらいに関する投稿をしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_threads-post.svg
     content: チームみらいの活動について、あなたの声をThreadsで発信してみよう！イベント参加の感想やチームみらいへの思い、何でも投稿してください。たとえば『共感した』だけでもうれしいです。政治をもっと身近に感じる第一歩を踏み出そう！<br><br><a href="javascript:void(0)" onclick="navigator.clipboard.writeText('#チームみらい &#x0023みらいを選ぼう');alert('ハッシュタグをコピーしました')">公式ハッシュタグ &#x0023チームみらい &#x0023みらいを選ぼう をコピーする</a>
     difficulty: 2
@@ -455,7 +455,7 @@ missions:
     artifact_label: 投稿したポストのURL
     ogp_image_url: null
   - slug: join-prefecture-openchat
-    title: 都道府県別LINEオープンチャットに入ろう
+    title: 都道府県別のLINEオープンチャットに参加しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_join-prefecture-openchat.svg
     content: チームみらいの都道府県別LINEオープンチャットに参加して、あなたの地域で政治や政策について気軽に話せる仲間を見つけよう！ イベント情報の共有や、地域ならではの課題を話し合える場として活用されています。
     difficulty: 1
@@ -505,7 +505,7 @@ missions:
     artifact_label: あなたが作成したプルリクエストのURL
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//14_github_pull_request.png
   - slug: join-slack
-    title: サポーターSlackに入ろう
+    title: サポーターSlackに参加しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_join-slack.svg
     content: |-
       チームみらいサポーターのSlackに参加しよう！
@@ -666,7 +666,7 @@ missions:
     artifact_label: あなたが視聴したYouTube動画のURL
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//20_youtube_view.png
   - slug: youtube-like
-    title: YouTubeでチームみらい動画に👍をつけよう
+    title: YouTubeでチームみらいの動画に高評価をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-like.svg
     content: "チームみらいのYouTube動画に「高評価」で応援しよう！<a href=\"https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q\" target=\"_blank\" rel=\"noopener noreferrer\">公式チャンネル</a>・<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>・<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>、どのチャンネルの動画でもOKです。<br><br><a href=\"https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84\" target=\"_blank\" rel=\"noopener noreferrer\">「チームみらい」で検索</a>"
     difficulty: 1
@@ -717,7 +717,7 @@ missions:
     artifact_label: イベント名
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//13_event_support.png
   - slug: instagram-like
-    title: Instagram でチームみらい投稿に♡をつけよう
+    title: Instagramでチームみらいの投稿に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_instagram-like.svg
     content: チームみらい関連のInstagram投稿を見つけて「いいね」で応援しましょう！<br><br><a href="https://www.instagram.com/explore/tags/チームみらい/" target="_blank" rel="noopener noreferrer">「#チームみらい」で検索</a>
     difficulty: 1
@@ -728,7 +728,7 @@ missions:
     artifact_label: 投稿のURL
     ogp_image_url: null
   - slug: x-like
-    title: X でチームみらい投稿に♡をつけよう
+    title: Xでチームみらいの投稿に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_x-like.svg
     content: チームみらい関連のX投稿を見つけて「いいね」で応援しましょう！<br><br><a href="https://x.com/search?q=%23チームみらい" target="_blank" rel="noopener noreferrer">「#チームみらい」で検索</a>
     difficulty: 1
@@ -739,7 +739,7 @@ missions:
     artifact_label: 投稿のURL
     ogp_image_url: null
   - slug: note-like
-    title: note でチームみらい記事にスキ♡をつけよう
+    title: noteでチームみらいの記事に「スキ」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_note-like.svg
     content: チームみらい関連のnote記事を見つけて「スキ」で応援しましょう！<br><br><a href="https://note.com/search?q=チームみらい" target="_blank" rel="noopener noreferrer">「チームみらい」で検索</a>
     difficulty: 1
@@ -910,7 +910,7 @@ missions:
     is_hidden: false
     artifact_label: null
   - slug: tiktok-like
-    title: TikTokでチームみらい動画に♡をつけよう
+    title: TikTokでチームみらいの動画に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_tiktok-like.svg
     content:  チームみらい関連のTikTok投稿を見つけて「いいね」で応援しましょう！<br><br><a href="https://www.tiktok.com/tag/チームみらい" target="_blank" rel="noopener noreferrer">「#チームみらい」で検索</a>
     difficulty: 1
@@ -1147,7 +1147,7 @@ missions:
     artifact_label: あなたのXアカウント名
     ogp_image_url: null
   - slug: youtube-subscribe-marumie
-    title: YouTube「まる見えチャンネル」を登録しよう
+    title: YouTube「まる見えチャンネル」に登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
     content: "政党の一番大事な会議を「まる見え」に。党内で何が話し合われたのか、会議の録画をノーカット・ノー編集でそのまま公開し、「政治をオープンにする」を自ら実践するチャンネルです。<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
     difficulty: 1
@@ -1158,7 +1158,7 @@ missions:
     artifact_label: あなたのYouTubeアカウント名
     ogp_image_url: null
   - slug: youtube-subscribe-1oku
-    title: YouTube「1億人の事情」を登録しよう
+    title: YouTube「1億人の事情」に登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
     content: "1億人いれば、1億通りの事情がある。一人の話を聞き、その人の目から世界を見てみる。一人ひとりの声から、まだ知らない世界を見つけていくチャンネルです（Supported by チームみらい）。<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
     difficulty: 1
@@ -1235,7 +1235,7 @@ missions:
     artifact_label: フォローしたアプリ名（Spotify / Apple Podcasts / Amazon Music など）
     ogp_image_url: null
   - slug: podcast-review
-    title: チみラジに評価・レビューを書こう
+    title: チみラジの評価・レビューを投稿しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20261208_ol_podcast.png
     content: "「チみラジ」を聴いたら、アプリで評価やレビューを書いてみよう。評価やレビューは番組がより多くの人に見つけてもらうための大きな力になります。<a href=\"https://linktr.ee/teammirai_radio\" target=\"_blank\" rel=\"noopener noreferrer\">チみラジ（各ポッドキャストアプリへのリンク）</a>"
     difficulty: 2

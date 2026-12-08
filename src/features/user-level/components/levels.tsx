@@ -48,7 +48,7 @@ export default async function Levels({
           />
           <div className="flex items-center mt-2">
             <div className="flex items-baseline">
-              <div className="text-sm font-bold">LV.</div>
+              <div className="text-sm font-bold">Lv.</div>
               <div className="text-xxl font-bold ml-1 leading-none">
                 {userLevel ? userLevel.level : "1"}
               </div>
@@ -59,9 +59,7 @@ export default async function Levels({
             </div>
           </div>
           <div className="flex items-center mt-2 text-sm text-gray-600">
-            <div>
-              {userLevel ? userLevel.xp.toLocaleString() : "0"} ポイント
-            </div>
+            <div>{userLevel ? userLevel.xp.toLocaleString() : "0"}pt</div>
           </div>
         </div>
       </div>
