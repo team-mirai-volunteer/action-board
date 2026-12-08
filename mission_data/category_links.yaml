@@ -159,6 +159,14 @@ category_links:
         sort_no: 200
       - mission_slug: x-post
         sort_no: 300
+      - mission_slug: x-reply
+        sort_no: 400
+      - mission_slug: x-quote
+        sort_no: 500
+      - mission_slug: x-share
+        sort_no: 600
+      - mission_slug: follow-radio-x
+        sort_no: 700
   - category_slug: support-on-youtube
     missions:
       - mission_slug: youtube-subscribe
@@ -175,16 +183,40 @@ category_links:
         sort_no: 600
       - mission_slug: share-vstudio-video
         sort_no: 700
+      - mission_slug: youtube-subscribe-marumie
+        sort_no: 110
+      - mission_slug: youtube-subscribe-1oku
+        sort_no: 120
+      - mission_slug: youtube-share
+        sort_no: 650
   - category_slug: support-on-instagram
     missions:
       - mission_slug: instagram-like
         sort_no: 200
+      - mission_slug: follow-instagram
+        sort_no: 100
+      - mission_slug: instagram-comment
+        sort_no: 300
+      - mission_slug: instagram-save
+        sort_no: 400
+      - mission_slug: instagram-share
+        sort_no: 500
+  - category_slug: support-on-podcast
+    missions:
+      - mission_slug: podcast-follow
+        sort_no: 100
+      - mission_slug: podcast-review
+        sort_no: 200
+      - mission_slug: podcast-share
+        sort_no: 300
   - category_slug: support-on-note
     missions:
       - mission_slug: follow-note
         sort_no: 100
       - mission_slug: note-like
         sort_no: 200
+      - mission_slug: note-share
+        sort_no: 300
   - category_slug: create-and-support
     missions:
       - mission_slug: propose-manifest-idobata
@@ -207,6 +239,8 @@ category_links:
         sort_no: 400
       - mission_slug: share-vstudio-video
         sort_no: 600
+      - mission_slug: tiktok-share
+        sort_no: 500
   - category_slug: support-on-threads
     missions:
       - mission_slug: follow-anno-threads
@@ -215,6 +249,8 @@ category_links:
         sort_no: 200
       - mission_slug: threads-post
         sort_no: 300
+      - mission_slug: threads-share
+        sort_no: 400
   - category_slug: vote-in-various-ways
     missions:
       - mission_slug: early-vote-2026-shugiin
