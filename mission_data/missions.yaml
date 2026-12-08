@@ -440,7 +440,7 @@ missions:
     required_artifact_type: LINK
     max_achievement_count: null
     is_featured: false
-    is_hidden: true
+    is_hidden: false
     artifact_label: 投稿のURL
     ogp_image_url: null
   - slug: threads-post
@@ -657,7 +657,7 @@ missions:
   - slug: youtube-watch
     title: YouTube動画を視聴しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-watch.svg
-    content: <a href="https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q?si=iVd31cFccDfsEvL0" target="_blank" rel="noopener noreferrer">チームみらいの公式YouTubeチャンネル</a>でチームみらいの活動や政策解説、候補者のトーク、生配信アーカイブを視聴しよう！政治のことをわかりやすく解説してお届けしています。日本の政治を考えるヒントがきっと見つかるはず。まずは気になる動画から、ぜひご覧ください。動画の内容が気に入ったら高評価をお願いします！
+    content: "チームみらいのYouTube動画を視聴しよう！活動や政策解説、候補者のトーク、生配信アーカイブなど、政治のことをわかりやすく解説してお届けしています。<a href=\"https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q\" target=\"_blank\" rel=\"noopener noreferrer\">公式チャンネル</a>・<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>・<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>、どのチャンネルの動画でもOKです。まずは気になる動画から、ぜひご覧ください。気に入ったら高評価もお願いします！"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
@@ -668,13 +668,13 @@ missions:
   - slug: youtube-like
     title: YouTubeでチームみらい動画に👍をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-like.svg
-    content:  チームみらい関連のYouTube動画を見つけて「高評価」で応援しよう！<br><br><a href="https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84" target="_blank" rel="noopener noreferrer">「チームみらい」で検索</a>
+    content: "チームみらいのYouTube動画に「高評価」で応援しよう！<a href=\"https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q\" target=\"_blank\" rel=\"noopener noreferrer\">公式チャンネル</a>・<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>・<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>、どのチャンネルの動画でもOKです。<br><br><a href=\"https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84\" target=\"_blank\" rel=\"noopener noreferrer\">「チームみらい」で検索</a>"
     difficulty: 1
     required_artifact_type: YOUTUBE
     max_achievement_count: null
     is_featured: false
     featured_importance: 11
-    is_hidden: true
+    is_hidden: false
     artifact_label: あなたが高評価したYouTube動画のURL
     ogp_image_url: null
   - slug: x-post
@@ -724,7 +724,7 @@ missions:
     required_artifact_type: LINK
     max_achievement_count: null
     is_featured: false
-    is_hidden: true
+    is_hidden: false
     artifact_label: 投稿のURL
     ogp_image_url: null
   - slug: x-like
@@ -735,7 +735,7 @@ missions:
     required_artifact_type: LINK
     max_achievement_count: null
     is_featured: false
-    is_hidden: true
+    is_hidden: false
     artifact_label: 投稿のURL
     ogp_image_url: null
   - slug: note-like
@@ -746,7 +746,7 @@ missions:
     required_artifact_type: LINK
     max_achievement_count: null
     is_featured: false
-    is_hidden: true
+    is_hidden: false
     artifact_label: スキを押した記事のURL
     ogp_image_url: null
   - slug: put-up-poster
@@ -917,7 +917,7 @@ missions:
     required_artifact_type: LINK
     max_achievement_count: null
     is_featured: false
-    is_hidden: true
+    is_hidden: false
     artifact_label: 投稿のURL
     ogp_image_url: null
   - slug: design-create
@@ -968,7 +968,7 @@ missions:
   - slug: youtube-comment
     title: YouTube動画にコメントしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-watch.svg
-    content: <a href="https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q?si=iVd31cFccDfsEvL0" target="_blank" rel="noopener noreferrer">チームみらいの公式YouTubeチャンネル</a>やチームみらい関連の動画を視聴して、ぜひコメントを残してみてください！あなたの感想や意見が、次の動画制作の参考になります。動画の内容が気に入ったら高評価もお願いします！<br><br><a href="https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84" target="_blank" rel="noopener noreferrer">「チームみらい」で検索</a>
+    content: "チームみらいのYouTube動画を視聴して、ぜひコメントを残してみてください！<a href=\"https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q\" target=\"_blank\" rel=\"noopener noreferrer\">公式チャンネル</a>・<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>・<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>、どのチャンネルの動画でもOKです。あなたの感想や意見が、次の動画制作の参考になります。<br><br><a href=\"https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84\" target=\"_blank\" rel=\"noopener noreferrer\">「チームみらい」で検索</a>"
     difficulty: 2
     required_artifact_type: YOUTUBE_COMMENT
     max_achievement_count: null
@@ -980,7 +980,7 @@ missions:
   - slug: youtube-comment-reaction
     title: YouTube動画のコメントにリアクションしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-watch.svg
-    content: <a href="https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q?si=iVd31cFccDfsEvL0" target="_blank" rel="noopener noreferrer">チームみらいの公式YouTubeチャンネル</a>やチームみらい関連の動画で他の視聴者のコメントに「いいね」や「返信」をして、コミュニケーションを楽しもう！あなたのリアクションが、動画コミュニティをより活性化させます。<br><br><a href="https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84" target="_blank" rel="noopener noreferrer">「チームみらい」で検索</a>
+    content: "チームみらいのYouTube動画で、他の視聴者のコメントに「いいね」や「返信」をして、コミュニケーションを楽しもう！<a href=\"https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q\" target=\"_blank\" rel=\"noopener noreferrer\">公式チャンネル</a>・<a href=\"https://www.youtube.com/@team_mirai_marumie\" target=\"_blank\" rel=\"noopener noreferrer\">まる見えチャンネル</a>・<a href=\"https://www.youtube.com/@1okuJP\" target=\"_blank\" rel=\"noopener noreferrer\">1億人の事情</a>、どのチャンネルの動画でもOKです。あなたのリアクションが、動画コミュニティをより活性化させます。<br><br><a href=\"https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84\" target=\"_blank\" rel=\"noopener noreferrer\">「チームみらい」で検索</a>"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
