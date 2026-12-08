@@ -3,7 +3,7 @@ mission_main_links:
     label: チームみらい公式サイトを見る
     link: https://team-mir.ai
   - mission_slug: read-manifest
-    label: チームみらいのマニフェストを読む
+    label: マニフェストを読む
     link: https://policy.team-mir.ai
   - mission_slug: check-mirai-gikai
     label: みらい議会を見る
@@ -49,7 +49,13 @@ mission_main_links:
     link: https://team-mirai.notion.site/Slack-25bf6f56bae1807582edde6f29562d0b
   - mission_slug: youtube-clip
     label: 動画切り抜きガイドはこちら
-    link: https://team-mirai.notion.site/255f6f56bae1804cbdecdd7b81f9e591
+    link: https://drive.google.com/file/d/19WpsPyJ0ha2HhOlSiYtq3rEuapBV91PA/view
+  - mission_slug: join-event
+    label: イベントカレンダーを開く
+    link: https://team-mirai.notion.site/414f6f56bae18052862fdbc6397f21e9
+  - mission_slug: join-theme-community
+    label: テーマ一覧を見てLINEに参加する
+    link: https://team-mirai.notion.site/40cf6f56bae181208355c6344f53fa31
   - mission_slug: join-planning-team
     label: チームみらいサポーターSlackはこちら
     link: https://team-mirai.notion.site/Slack-25bf6f56bae1807582edde6f29562d0b

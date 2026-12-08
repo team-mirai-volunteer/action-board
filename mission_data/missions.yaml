@@ -59,9 +59,9 @@ missions:
     artifact_label: リポストした投稿のURL
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//19_x_repost.png
   - slug: read-manifest
-    title: チームみらいのマニフェストを見てみよう
+    title: マニフェストのデジタル民主主義に関する部分を読んでみよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_read-manifest.svg
-    content: チームみらいのマニフェストは、ウェブサイトから手軽に読むことができます。チームみらいの考える政治や政策について知ろう！
+    content: チームみらいのマニフェストのうち、デジタル民主主義に関する部分を読んでみよう。テクノロジーで政治をもっと開かれたものにするために、チームみらいがどんな政策を掲げているかが分かります。マニフェストはウェブサイトから手軽に読むことができます。
     difficulty: 2
     required_artifact_type: LINK_ACCESS
     max_achievement_count: 1
@@ -466,11 +466,9 @@ missions:
     artifact_label: 参加したオープンチャット名とあなたのLINEアカウント名
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//2_join_prefecture_openchat.png
   - slug: join-event
-    title: イベントに参加しよう
+    title: デジタル民主主義のイベントに参加しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_join-event.svg
-    content: |-
-      チームみらいでは、各地でイベントや演説会を開催中！
-      ぜひご参加ください！
+    content: デジタル民主主義のイベントに参加してみましょう。開催予定はイベントカレンダーで確認できます。
     # 演説会やイベントスケジュールについては、候補者のSNSよりご確認ください。
     # <a href="https://team-mir.ai/election/shugiin-2026" target="_blank" rel="noopener noreferrer">公式サイトの一覧</a>にSNSへのリンクが掲載されています。
     difficulty: 3
@@ -534,10 +532,7 @@ missions:
     icon_url: /img/mission-icons/actionboard_icon_work_20261124_ol_join-theme-community.png
     content: |-
       チームみらいのテーマ別コミュニティに参加して、同じテーマに関心のある仲間と気軽に語り合おう！教育、子育て、仕事、地域の活動など、住んでいる場所に関係なく、テーマでつながれます。情報をシェアしたり話し合ったりする場として、サポーターが運営しています。
-
-      <a target="_blank" rel="noopener noreferrer" href="https://team-mirai.notion.site/40cf6f56bae181208355c6344f53fa31">テーマ一覧を見る</a>
-
-      <a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSeziaVuFsyyEtAhFowKsZ8iY11SMoSYPsm5IB6DHqMLGkQ-fA/viewform">参加申請フォームを開く</a>
+      テーマ一覧から気になるコミュニティを選び、LINEに参加したら、参加したコミュニティ名を記入して達成です。
     difficulty: 2
     required_artifact_type: TEXT
     max_achievement_count: null
@@ -713,7 +708,7 @@ missions:
     required_artifact_type: TEXT
     max_achievement_count: null
     is_featured: false
-    is_hidden: false
+    is_hidden: true
     artifact_label: イベント名
     ogp_image_url: https://tibsocpjqvxxipszbwui.supabase.co/storage/v1/object/public/ogp//13_event_support.png
   - slug: instagram-like
