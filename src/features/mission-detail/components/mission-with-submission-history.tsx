@@ -14,6 +14,7 @@ import { useMissionSubmission } from "@/features/missions/hooks/use-mission-subm
 import { ARTIFACT_TYPES } from "@/lib/types/artifact-types";
 import type { Tables } from "@/lib/types/supabase";
 import { MainLinkButton } from "./main-link-button";
+import { MainLinkNote } from "./main-link-note";
 
 type Props = {
   mission: Tables<"missions">;
@@ -88,6 +89,24 @@ export function MissionWithSubmissionHistory({
       ? allLinks.slice(1)
       : allLinks;
 
+  const isLinkAccess =
+    mission.required_artifact_type === ARTIFACT_TYPES.LINK_ACCESS.key;
+  // LINK_ACCESS は達成用ボタン（フォーム側）の後ろに並べる
+  const linkButtonList = linkButtons.length > 0 && (
+    <div className="flex flex-col items-center gap-3">
+      {linkButtons.map((link) => (
+        <div key={link.id} className="flex flex-col items-center gap-2">
+          <MainLinkButton
+            mission={mission}
+            mainLink={link}
+            isDisabled={false}
+          />
+          <MainLinkNote mainLink={link} />
+        </div>
+      ))}
+    </div>
+  );
+
   const shouldShowGuidanceArrow =
     (!hasReachedUserMaxAchievements ||
       mission.required_artifact_type === ARTIFACT_TYPES.LINK_ACCESS.key) &&
@@ -97,18 +116,7 @@ export function MissionWithSubmissionHistory({
     <>
       {/* メインリンクはログイン時のみボタンとして表示する。
           LINK_ACCESS では先頭のリンクが達成用ボタンとして別に表示されるので、ここでは2件目以降を出す */}
-      {linkButtons.length > 0 && (
-        <div className="flex flex-col items-center gap-3">
-          {linkButtons.map((link) => (
-            <MainLinkButton
-              key={link.id}
-              mission={mission}
-              mainLink={link}
-              isDisabled={false}
-            />
-          ))}
-        </div>
-      )}
+      {!isLinkAccess && linkButtonList}
       {/* フォームと同じ条件で視覚的導線を表示 */}
       {shouldShowGuidanceArrow && <MissionGuidanceArrow />}
       {mission.required_artifact_type === "REFERRAL" &&
@@ -138,6 +146,8 @@ export function MissionWithSubmissionHistory({
           mainLink={mainLink}
         />
       )}
+
+      {isLinkAccess && linkButtonList}
 
       {submissions.length > 0 && (
         <SubmissionHistoryWrapper

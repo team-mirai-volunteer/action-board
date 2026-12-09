@@ -9,6 +9,7 @@ import { SubmitButton } from "@/components/common/submit-button";
 import { Button } from "@/components/ui/button";
 import { achieveMissionAction } from "@/features/mission-detail/actions/actions";
 import { MainLinkButton } from "@/features/mission-detail/components/main-link-button";
+import { MainLinkNote } from "@/features/mission-detail/components/main-link-note";
 import { MissionCompleteDialog } from "@/features/mission-detail/components/mission-complete-dialog";
 import { ArtifactForm } from "@/features/missions/components/artifact-form";
 import QuizComponent from "@/features/missions/components/quiz-component";
@@ -222,6 +223,7 @@ export function MissionFormWrapper({
             onLinkClick={isCompleted ? undefined : handleLinkAccessClick}
             isDisabled={false}
           />
+          <MainLinkNote mainLink={mainLink} />
 
           {!isCompleted && (
             <div className="text-sm text-muted-foreground">

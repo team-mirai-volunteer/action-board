@@ -194,7 +194,7 @@ missions:
   - slug: watch-host-guidance
     title: 「デジタル民主主義の場を開く」ガイダンス動画を見よう
     icon_url: /img/mission-icons/actionboard_icon_work_20261119_ol_watch-host-guidance.png
-    content: AIインタビューや「みんなのRCV」を使った体験会の開き方を確認しましょう。録画の視聴パスワードはボタンに記載しています。
+    content: AIインタビューや「みんなのRCV」を使った体験会の開き方を確認しましょう。録画の視聴パスワードはボタンの下に記載しています。
     difficulty: 1
     required_artifact_type: LINK_ACCESS
     max_achievement_count: 1
