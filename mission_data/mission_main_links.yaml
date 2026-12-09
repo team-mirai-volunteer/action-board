@@ -119,7 +119,7 @@ mission_main_links:
     label: チームみらい公式Threadsを開く
     link: https://www.threads.com/@team_mirai_jp
   - mission_slug: threads-like
-    label: 「#チームみらい」の投稿一覧を見る（Threads）
+    label: Threadsで「#チームみらい」を検索する
     link: https://www.threads.com/search?q=%23チームみらい
   - mission_slug: referral
     label: チームみらい紹介PDF（ビラ）を開く
@@ -149,31 +149,31 @@ mission_main_links:
     label: 1億人の事情を開く
     link: https://www.youtube.com/@1okuJP
   - mission_slug: youtube-like
-    label: 「チームみらい」の動画一覧を見る（YouTube）
+    label: YouTubeで「チームみらい」を検索する
     link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
   - mission_slug: instagram-like
     label: チームみらい公式Instagramを開く
     link: https://www.instagram.com/team_mirai_jp/
   - mission_slug: instagram-like
-    label: 「#チームみらい」の投稿一覧を見る（Instagram）
+    label: Instagramで「#チームみらい」を検索する
     link: https://www.instagram.com/explore/tags/チームみらい/
   - mission_slug: x-like
     label: チームみらい公式Xを開く
     link: https://x.com/team_mirai_jp
   - mission_slug: x-like
-    label: 「#チームみらい」の投稿一覧を見る（X）
+    label: Xで「#チームみらい」を検索する
     link: https://x.com/search?q=%23チームみらい
   - mission_slug: note-like
     label: チームみらい公式noteを開く
     link: https://note.com/team_mirai_jp
   - mission_slug: note-like
-    label: 「チームみらい」の記事一覧を見る（note）
+    label: noteで「チームみらい」を検索する
     link: https://note.com/search?q=チームみらい
   - mission_slug: tiktok-like
     label: チームみらい公式TikTokを開く
     link: https://www.tiktok.com/@team_mirai_jp
   - mission_slug: tiktok-like
-    label: 「#チームみらい」の動画一覧を見る（TikTok）
+    label: TikTokで「#チームみらい」を検索する
     link: https://www.tiktok.com/tag/チームみらい
   - mission_slug: youtube-comment
     label: 公式YouTubeチャンネルを開く
@@ -185,7 +185,7 @@ mission_main_links:
     label: 1億人の事情を開く
     link: https://www.youtube.com/@1okuJP
   - mission_slug: youtube-comment
-    label: 「チームみらい」の動画一覧を見る（YouTube）
+    label: YouTubeで「チームみらい」を検索する
     link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
   - mission_slug: youtube-comment-reaction
     label: 公式YouTubeチャンネルを開く
@@ -197,7 +197,7 @@ mission_main_links:
     label: 1億人の事情を開く
     link: https://www.youtube.com/@1okuJP
   - mission_slug: youtube-comment-reaction
-    label: 「チームみらい」の動画一覧を見る（YouTube）
+    label: YouTubeで「チームみらい」を検索する
     link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
   - mission_slug: tiktok-comment
     label: チームみらい公式TikTokを開く
@@ -206,7 +206,7 @@ mission_main_links:
     label: チームみらい公式TikTokを開く
     link: https://www.tiktok.com/@team_mirai_jp
   - mission_slug: tiktok-comment-reaction
-    label: 「#チームみらい」の動画一覧を見る（TikTok）
+    label: TikTokで「#チームみらい」を検索する
     link: https://www.tiktok.com/tag/%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
   - mission_slug: x-reply
     label: チームみらい公式Xを開く
@@ -260,10 +260,10 @@ mission_main_links:
     label: チームみらい公式TikTokを開く
     link: https://www.tiktok.com/@team_mirai_jp
   - mission_slug: threads-share
-    label: 「#チームみらい」の投稿一覧を見る（Threads）
+    label: Threadsで「#チームみらい」を検索する
     link: https://www.threads.com/search?q=%23チームみらい
   - mission_slug: note-share
-    label: 「チームみらい」の記事一覧を見る（note）
+    label: noteで「チームみらい」を検索する
     link: https://note.com/search?q=チームみらい
   - mission_slug: share-ai-interview
     label: 回答受付中のテーマを見る
