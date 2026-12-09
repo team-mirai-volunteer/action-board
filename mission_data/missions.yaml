@@ -364,7 +364,7 @@ missions:
   - slug: youtube-subscribe
     title: 公式YouTubeチャンネルに登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "AIや政治の話をもっとわかりやすく。チームみらいの公式YouTubeチャンネルを登録して、政策解説、候補者のトーク、生配信アーカイブなど、多彩な動画をチェックしよう！難しそうな話題もわかりやすく解説しています。"
+    content: "AIや政治の話をもっとわかりやすく。チームみらいの公式YouTubeチャンネルに登録して、政策解説、候補者のトーク、生配信アーカイブなど、多彩な動画をチェックしよう！難しそうな話題もわかりやすく解説しています。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -1117,7 +1117,7 @@ missions:
   - slug: youtube-subscribe-marumie
     title: YouTube「まる見えチャンネル」に登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "政党の一番大事な会議を「まる見え」に。党内で何が話し合われたのか、会議の録画をノーカット・ノー編集でそのまま公開し、「政治をオープンにする」を自ら実践するチャンネルです。まる見えチャンネルを登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    content: "政党の一番大事な会議を「まる見え」に。党内で何が話し合われたのか、会議の録画をノーカット・ノー編集でそのまま公開し、「政治をオープンにする」を自ら実践するチャンネルです。公式チャンネルとは別のチャンネルなので、公式を登録済みの方もぜひチャンネル登録してください。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -1128,7 +1128,7 @@ missions:
   - slug: youtube-subscribe-1oku
     title: YouTube「1億人の事情」に登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "1億人いれば、1億通りの事情がある。一人の話を聞き、その人の目から世界を見てみる。一人ひとりの声から、まだ知らない世界を見つけていくチャンネルです（Supported by チームみらい）。1億人の事情を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    content: "1億人いれば、1億通りの事情がある。一人の話を聞き、その人の目から世界を見てみる。一人ひとりの声から、まだ知らない世界を見つけていくチャンネルです（Supported by チームみらい）。公式チャンネルとは別のチャンネルなので、公式を登録済みの方もぜひチャンネル登録してください。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
