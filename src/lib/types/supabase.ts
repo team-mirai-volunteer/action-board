@@ -237,6 +237,8 @@ export type Database = {
           label: string;
           link: string;
           mission_id: string;
+          note_label: string | null;
+          note_value: string | null;
           sort_no: number;
           updated_at: string;
         };
@@ -246,6 +248,8 @@ export type Database = {
           label: string;
           link: string;
           mission_id: string;
+          note_label?: string | null;
+          note_value?: string | null;
           sort_no?: number;
           updated_at?: string;
         };
@@ -255,6 +259,8 @@ export type Database = {
           label?: string;
           link?: string;
           mission_id?: string;
+          note_label?: string | null;
+          note_value?: string | null;
           sort_no?: number;
           updated_at?: string;
         };

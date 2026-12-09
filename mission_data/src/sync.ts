@@ -405,6 +405,8 @@ async function syncMissionMainLinks(
         label: link.label,
         link: link.link,
         sort_no: sortNo,
+        note_label: link.note_label ?? null,
+        note_value: link.note_value ?? null,
       });
 
       if (error) {
