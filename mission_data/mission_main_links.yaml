@@ -250,3 +250,6 @@ mission_main_links:
   - mission_slug: note-share
     label: noteで「チームみらい」を検索する
     link: https://note.com/search?q=チームみらい
+  - mission_slug: share-ai-interview
+    label: 回答受付中のテーマを見る
+    link: https://interview.team-mir.ai/
