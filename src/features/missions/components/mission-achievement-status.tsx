@@ -25,13 +25,16 @@ export default function MissionAchievementStatus({
     const isPartiallyComplete = userAchievementCount > 0;
 
     return (
-      <Badge variant="outline" className="text-xxs px-2 bg-white -mt-3">
+      <Badge
+        variant="outline"
+        className="text-xxs px-2 bg-white -mt-3 whitespace-nowrap"
+      >
         {isPartiallyComplete ? (
           <CheckIcon size={14} className="mr-1" />
         ) : (
           <CircleDashed size={14} className="mr-1" />
         )}
-        {userAchievementCount}/{maxAchievementCount}回達成
+        {userAchievementCount}回達成（上限{maxAchievementCount}回）
       </Badge>
     );
   }

@@ -55,7 +55,7 @@ export function UserSeasonHistory({
                   Lv.{userLevel?.level || 1}
                 </div>
                 <div className="text-sm text-gray-500">
-                  {userLevel?.xp?.toLocaleString() || 0} ポイント
+                  {userLevel?.xp?.toLocaleString() || 0}pt
                 </div>
               </div>
             </div>

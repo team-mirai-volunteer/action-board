@@ -12,6 +12,8 @@ interface BaseRankingProps {
   columns?: 3 | 4;
   /** トップページ用のコンパクト表示（余白を詰め、カードの高さを親に合わせる） */
   compact?: boolean;
+  /** 表示する項目がないときの文言 */
+  emptyText?: string;
 }
 
 export const BaseRanking: React.FC<BaseRankingProps> = ({
@@ -22,6 +24,7 @@ export const BaseRanking: React.FC<BaseRankingProps> = ({
   detailsLinkText = "トップ100を見る",
   columns = 4,
   compact = false,
+  emptyText = "まだ達成者がいません",
 }) => {
   return (
     <div
@@ -61,7 +64,7 @@ export const BaseRanking: React.FC<BaseRankingProps> = ({
                 : "text-gray-500 text-center"
             }
           >
-            まだ達成者がいません
+            {emptyText}
           </div>
         )}
       </Card>

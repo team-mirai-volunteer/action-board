@@ -5,7 +5,7 @@ import { getAuth } from "@/lib/supabase/client";
 import {
   getMissionData as getMissionDataService,
   getMissionIdBySlug as getMissionIdBySlugService,
-  getMissionMainLink as getMissionMainLinkService,
+  getMissionMainLinks as getMissionMainLinksService,
   getMissionPageData as getMissionPageDataService,
   getMissionSlugById as getMissionSlugByIdService,
   getReferralCode as getReferralCodeService,
@@ -44,8 +44,8 @@ export async function getSubmissionHistory(missionId: string, limit?: number) {
   return getSubmissionHistoryService(user.id, missionId, limit);
 }
 
-export async function getMissionMainLink(missionId: string) {
-  return getMissionMainLinkService(missionId);
+export async function getMissionMainLinks(missionId: string) {
+  return getMissionMainLinksService(missionId);
 }
 
 export async function getMissionPageData(identifier: string) {

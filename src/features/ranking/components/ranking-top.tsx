@@ -23,7 +23,11 @@ export async function RankingTop({
 }: RankingTopProps) {
   const rankings = await getRanking(limit, period, seasonId);
 
-  const periodLabel = period === "daily" ? "今日の" : "全期間";
+  const periodLabel = period === "daily" ? "今日の" : "全期間の";
+  const emptyText =
+    period === "daily"
+      ? "今日はまだミッションを達成した人がいません"
+      : "まだミッションを達成した人がいません";
 
   return (
     <BaseRanking
@@ -32,6 +36,7 @@ export async function RankingTop({
       showDetailedInfo={showDetailedInfo}
       columns={3}
       compact={compact}
+      emptyText={emptyText}
     >
       {rankings.map((user) => (
         <RankingItem key={user.user_id} user={user} compact={compact} />

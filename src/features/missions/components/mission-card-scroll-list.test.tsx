@@ -54,11 +54,21 @@ describe("MissionCardScrollList", () => {
 
     for (const card of cards) {
       expect(container).toContainElement(card);
-      expect(card.parentElement).toHaveClass("shrink-0", "w-[300px]");
-      // 既定（横スクロール）ではPC用のグリッドクラスは付かない
-      expect(card.parentElement).not.toHaveClass("lg:w-auto");
+      // スマホ・タブレットでは幅300px固定、PCではグリッドと同じ列幅に合わせる
+      expect(card.parentElement).toHaveClass(
+        "shrink-0",
+        "w-[300px]",
+        "lg:w-auto",
+      );
     }
-    expect(cards[0].parentElement?.parentElement).not.toHaveClass("lg:grid");
+    // 既定（横スクロール）ではPCでも1行4枚分の列幅のまま横に並べ、折り返さない
+    const list = cards[0].parentElement?.parentElement;
+    expect(list).toHaveClass(
+      "lg:grid",
+      "lg:grid-flow-col",
+      "lg:auto-cols-[calc((100%-3rem)/4)]",
+    );
+    expect(list).not.toHaveClass("lg:grid-cols-4");
     expect(
       cards[0].compareDocumentPosition(cards[1]) &
         Node.DOCUMENT_POSITION_FOLLOWING,
@@ -86,6 +96,9 @@ describe("MissionCardScrollList", () => {
     expect(card.parentElement?.parentElement).toHaveClass(
       "lg:grid",
       "lg:grid-cols-4",
+    );
+    expect(card.parentElement?.parentElement).not.toHaveClass(
+      "lg:grid-flow-col",
     );
   });
 

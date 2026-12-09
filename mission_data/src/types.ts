@@ -63,6 +63,10 @@ export interface MissionMainLink {
   mission_slug: string;
   label: string;
   link: string;
+  /** ボタン下に表示する補足メモの見出し（例: 視聴パスワード） */
+  note_label?: string;
+  /** ボタン下に表示する補足メモの値（コピー可能） */
+  note_value?: string;
 }
 
 export interface MissionData {

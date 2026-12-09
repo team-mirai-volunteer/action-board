@@ -28,7 +28,10 @@ export type MissionPageData = {
   userAchievementCountMap: Map<string, number>;
   totalAchievementCount: number;
   referralCode: string | null;
+  /** 先頭のメインリンク（LINK_ACCESS ミッションの達成用） */
   mainLink: Tables<"mission_main_links"> | null;
+  /** メインリンク一覧（sort_no 昇順）。ログイン時のみボタンとして表示する */
+  mainLinks: Tables<"mission_main_links">[];
   allCategoryMissions: CategoryWithMissions[];
 };
 

@@ -276,23 +276,28 @@ export async function getSubmissionHistory(
     }));
 }
 
-export async function getMissionMainLink(
+/**
+ * ミッションのメインリンク一覧（sort_no 昇順）を取得
+ * 先頭のリンクが LINK_ACCESS ミッションの達成用リンクになる
+ */
+export async function getMissionMainLinks(
   missionId: string,
-): Promise<Tables<"mission_main_links"> | null> {
+): Promise<Tables<"mission_main_links">[]> {
   const supabase = createClient();
 
   const { data, error } = await supabase
     .from("mission_main_links")
     .select("*")
     .eq("mission_id", missionId)
-    .maybeSingle();
+    .order("sort_no", { ascending: true })
+    .order("created_at", { ascending: true });
 
   if (error) {
-    console.error("Mission main link fetch error:", error);
-    return null;
+    console.error("Mission main links fetch error:", error);
+    return [];
   }
 
-  return data;
+  return data ?? [];
 }
 
 /**
@@ -360,7 +365,7 @@ export async function getMissionPageData(
     submissions,
     referralCode,
     totalAchievementCount,
-    mainLink,
+    mainLinks,
     rawMissions,
   ] = await Promise.all([
     userId
@@ -372,7 +377,7 @@ export async function getMissionPageData(
       : Promise.resolve([]),
     userId ? getReferralCode(userId) : Promise.resolve(null),
     getTotalAchievementCount(missionUUID),
-    getMissionMainLink(missionUUID),
+    getMissionMainLinks(missionUUID),
     getRelatedCategoryMissionsRaw(missionUUID),
   ]);
   const allCategoryMissions = groupMissionsByCategory(
@@ -392,7 +397,8 @@ export async function getMissionPageData(
     userAchievementCountMap,
     totalAchievementCount,
     referralCode,
-    mainLink,
+    mainLink: mainLinks[0] ?? null,
+    mainLinks,
     allCategoryMissions,
   };
 }
