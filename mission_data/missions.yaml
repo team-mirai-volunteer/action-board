@@ -292,7 +292,7 @@ missions:
   - slug: follow-teammirai-x
     title: チームみらいの公式Xをフォローしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-x.svg
-    content: "最新の政策情報やイベント情報、サポーターの動きなどをチェックするなら、まずは公式X（旧Twitter）をフォロー！参加者の投稿や注目の提案も流れてきます。"
+    content: "チームみらいの公式Xをフォローして、政策や日々の活動、イベントなどの最新情報をチェックしてみましょう。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -303,7 +303,7 @@ missions:
   - slug: follow-teammirai-tiktok
     title: 公式TikTokをフォローしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-tiktok.svg
-    content: "チームみらいの公式TikTokアカウントをフォローして、ショート動画をチェックしよう！安野たかひろの解説動画をはじめ、候補者の街頭演説や舞台裏トークなど、お忙しい方でも気軽にご覧いただけるコンテンツを揃えています。"
+    content: "チームみらいの公式TikTokをフォローして、活動や政策を紹介するショート動画をチェックしてみましょう。短い動画で、チームみらいの取り組みを知ることができます。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -364,7 +364,7 @@ missions:
   - slug: youtube-subscribe
     title: 公式YouTubeチャンネルに登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "AIや政治の話をもっとわかりやすく。チームみらいの公式YouTubeチャンネルを登録して、政策解説、候補者のトーク、生配信アーカイブなど、多彩な動画をチェックしよう！難しそうな話題もわかりやすく解説しています。"
+    content: "チームみらいの公式YouTubeチャンネルに登録して、政策の解説や活動紹介、トーク動画、生配信のアーカイブなどをチェックしてみましょう。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -386,7 +386,7 @@ missions:
   - slug: follow-note
     title: 公式noteをフォローしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-note.svg
-    content: "公式noteをフォローして、チームみらいの活動の裏側や候補者の考え、政策に込めた想いをもっと深く知ろう！政治活動ストーリーや解説記事など、SNSでは語りきれない情報が満載です。"
+    content: "チームみらいの公式noteをフォローして、活動や政策についての記事をチェックしてみましょう。取り組みの背景や、政策に込めた思いを知ることができます。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -397,7 +397,7 @@ missions:
   - slug: follow-anno-threads
     title: 公式Threadsをフォローしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-anno-threads.svg
-    content: "公式Threadsをフォローして、チームみらいの最新情報をチェック！街頭演説のお知らせや、日々の活動レポートなど、リアルタイムな情報をお届けしています。"
+    content: "チームみらいの公式Threadsをフォローして、日々の活動やイベントなどの最新情報をチェックしてみましょう。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -408,7 +408,7 @@ missions:
   - slug: threads-like
     title: Threadsでチームみらいの投稿に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_threads-like.svg
-    content: "チームみらい関連のThreads投稿を見つけて「いいね」で応援しましょう！"
+    content: "チームみらいに関連するThreadsの投稿を読んで、共感した投稿に「いいね」をつけてみましょう。公式アカウント以外の関連投稿もOKです。"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
@@ -419,7 +419,7 @@ missions:
   - slug: threads-post
     title: Threadsでチームみらいに関する投稿をしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_threads-post.svg
-    content: チームみらいの活動について、あなたの声をThreadsで発信してみよう！イベント参加の感想やチームみらいへの思い、何でも投稿してください。たとえば『共感した』だけでもうれしいです。政治をもっと身近に感じる第一歩を踏み出そう！<br><br><a href="javascript:void(0)" onclick="navigator.clipboard.writeText('#チームみらい &#x0023みらいを選ぼう');alert('ハッシュタグをコピーしました')">公式ハッシュタグ &#x0023チームみらい &#x0023みらいを選ぼう をコピーする</a>
+    content: "チームみらいの活動や政策について、あなたの感想や考えをThreadsに投稿してみましょう。イベントに参加した感想や、共感した取り組みなど、短い一言でも大歓迎です。投稿には「#チームみらい」「#みらいを選ぼう」のハッシュタグも使ってみてください。"
     difficulty: 2
     required_artifact_type: LINK
     max_achievement_count: null
@@ -625,7 +625,7 @@ missions:
   - slug: youtube-watch
     title: YouTube動画を視聴しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-watch.svg
-    content: "チームみらいのYouTube動画を視聴しよう！活動や政策解説、候補者のトーク、生配信アーカイブなど、政治のことをわかりやすく解説してお届けしています。公式チャンネル・まる見えチャンネル・1億人の事情、どのチャンネルの動画でもOKです。まずは気になる動画から、ぜひご覧ください。気に入ったら高評価もお願いします！"
+    content: "チームみらいのYouTube動画を視聴しよう！政策解説や活動紹介、トーク動画、生配信アーカイブなど、政治のことをわかりやすく解説してお届けしています。公式チャンネル・まる見えチャンネル・1億人の事情、どのチャンネルの動画でもOKです。まずは気になる動画から、ぜひご覧ください。気に入ったら高評価もお願いします！"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
@@ -648,7 +648,7 @@ missions:
   - slug: x-post
     title: Xでチームみらいに関する投稿をしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_x-post.svg
-    content: チームみらいの活動について、あなたの声をXで発信してみよう！イベント参加の感想やチームみらいへの思い、何でも投稿してください。たとえば『共感した』だけでもうれしいです。政治をもっと身近に感じる第一歩を踏み出そう！<br><br><a href="javascript:void(0)" onclick="navigator.clipboard.writeText('#チームみらい &#x0023みらいを選ぼう');alert('ハッシュタグをコピーしました')">公式ハッシュタグ &#x0023チームみらい &#x0023みらいを選ぼう をコピーする</a>
+    content: "チームみらいの活動や政策について、あなたの感想や考えをXに投稿してみましょう。イベントに参加した感想や、共感した取り組みなど、短い一言でも大歓迎です。投稿には「#チームみらい」「#みらいを選ぼう」のハッシュタグも使ってみてください。"
     difficulty: 2
     required_artifact_type: LINK
     max_achievement_count: null
@@ -687,7 +687,7 @@ missions:
   - slug: instagram-like
     title: Instagramでチームみらいの投稿に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_instagram-like.svg
-    content: "チームみらい関連のInstagram投稿を見つけて「いいね」で応援しましょう！"
+    content: "チームみらいに関連するInstagramの投稿やリールを見て、気に入ったものに「いいね」をつけてみましょう。公式アカウント以外の関連投稿もOKです。"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
@@ -698,7 +698,7 @@ missions:
   - slug: x-like
     title: Xでチームみらいの投稿に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_x-like.svg
-    content: "チームみらい関連のX投稿を見つけて「いいね」で応援しましょう！"
+    content: "チームみらいに関連するXの投稿を読んで、共感した投稿に「いいね」をつけてみましょう。公式アカウント以外の関連投稿もOKです。"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
@@ -709,7 +709,7 @@ missions:
   - slug: note-like
     title: noteでチームみらいの記事に「スキ」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_note-like.svg
-    content: "チームみらい関連のnote記事を見つけて「スキ」で応援しましょう！"
+    content: "チームみらいに関連するnoteの記事を読んで、共感した記事に「スキ」をつけてみましょう。公式アカウント以外の関連記事もOKです。"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
@@ -880,7 +880,7 @@ missions:
   - slug: tiktok-like
     title: TikTokでチームみらいの動画に「いいね」をつけよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_tiktok-like.svg
-    content: "チームみらい関連のTikTok投稿を見つけて「いいね」で応援しましょう！"
+    content: "チームみらいに関連するTikTokの動画を見て、気に入ったものに「いいね」をつけてみましょう。公式アカウント以外の関連動画もOKです。"
     difficulty: 1
     required_artifact_type: LINK
     max_achievement_count: null
@@ -959,7 +959,7 @@ missions:
   - slug: tiktok-comment
     title: TikTokでチームみらい動画にコメントしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_tiktok-like.svg
-    content: "チームみらいの公式TikTokアカウントの投稿を視聴して、ぜひコメントを残してみてください！あなたの感想や意見が、次の動画制作の参考になります。動画の内容が気に入ったら♡もお願いします！"
+    content: "チームみらいの公式TikTokアカウントの投稿を視聴して、ぜひコメントを残してみてください！あなたの感想や意見が、次の動画制作の参考になります。気に入った動画には「いいね」もお願いします。"
     difficulty: 2
     required_artifact_type: LINK
     max_achievement_count: null
@@ -1095,7 +1095,7 @@ missions:
   - slug: x-share
     title: Xの投稿をLINEやDMで共有しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-x.svg
-    content: "チームみらい公式Xやチームみらい関連の投稿を、興味のありそうな友人や家族に共有しよう。投稿の「共有」からリンクをコピーして、LINEやDMで送ったり、グループで紹介したりしてみてください。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    content: "チームみらいに関連するXの投稿を、LINEやDMで友人・家族に紹介してみましょう。投稿のリンクをコピーして送るだけでOKです。SNSでの紹介など、共有のしかたは自由です。"
     difficulty: 2
     required_artifact_type: TEXT
     max_achievement_count: null
@@ -1106,7 +1106,7 @@ missions:
   - slug: follow-radio-x
     title: チみラジ公式Xをフォローしよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-x.svg
-    content: "チームみらいのポッドキャスト「チみラジ」のチみラジ公式Xをフォローしよう。新しいエピソードの配信情報や、収録の裏話が届きます。"
+    content: "チームみらいのポッドキャスト「チみラジ」の公式Xをフォローしてみましょう。新しいエピソードの配信情報や、番組のお知らせをチェックできます。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -1117,7 +1117,7 @@ missions:
   - slug: youtube-subscribe-marumie
     title: YouTube「まる見えチャンネル」に登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "政党の一番大事な会議を「まる見え」に。党内で何が話し合われたのか、会議の録画をノーカット・ノー編集でそのまま公開し、「政治をオープンにする」を自ら実践するチャンネルです。まる見えチャンネルを登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    content: "チームみらいの会議をノーカット・ノー編集で公開する「まる見えチャンネル」に登録してみましょう。党内で何が話し合われているのか、会議の様子を通じて知ることができます。"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -1128,7 +1128,7 @@ missions:
   - slug: youtube-subscribe-1oku
     title: YouTube「1億人の事情」に登録しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "1億人いれば、1億通りの事情がある。一人の話を聞き、その人の目から世界を見てみる。一人ひとりの声から、まだ知らない世界を見つけていくチャンネルです（Supported by チームみらい）。1億人の事情を登録しよう。公式チャンネルとは別のチャンネルなので、登録済みの方もぜひ。"
+    content: "1億人いれば、1億通りの事情がある。一人ひとりの話を聞き、その人の目から世界を見てみるYouTubeチャンネル「1億人の事情」に登録してみましょう。（Supported by チームみらい）"
     difficulty: 1
     required_artifact_type: TEXT
     max_achievement_count: 1
@@ -1139,7 +1139,7 @@ missions:
   - slug: youtube-share
     title: YouTube動画を紹介・共有しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_youtube-subscribe.svg
-    content: "気に入ったチームみらいのYouTube動画を、ほかの人にも届けよう。公式チャンネル・まる見えチャンネル・1億人の事情、どのチャンネルの動画でもOKです。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    content: "気に入ったYouTube動画を、SNSへの投稿やLINE・DMなどで紹介してみましょう。動画のリンクに、見どころや感想を一言添えるのもおすすめです。公式チャンネル・まる見えチャンネル・1億人の事情の、どのチャンネルの動画でもOKです。"
     difficulty: 2
     required_artifact_type: TEXT
     max_achievement_count: null
@@ -1183,7 +1183,7 @@ missions:
   - slug: instagram-share
     title: Instagramの投稿をストーリーズやDMで紹介しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_instagram-like.svg
-    content: "チームみらい公式Instagramの良かった投稿やリールを、ストーリーズで紹介したり、友人にDMで送ったりしてみよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    content: "チームみらい公式Instagramの投稿やリールで気に入ったものを、ストーリーズで紹介したり、DMで送ったりしてみましょう。リンクをコピーして、ほかのSNSやLINEなどで紹介してもOKです。"
     difficulty: 2
     required_artifact_type: TEXT
     max_achievement_count: null
@@ -1227,7 +1227,7 @@ missions:
   - slug: tiktok-share
     title: TikTok動画を紹介・共有しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-teammirai-tiktok.svg
-    content: "チームみらい公式TikTokやチームみらい関連の動画で良かったものを、ほかの人にも届けよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    content: "気に入ったチームみらい関連のTikTok動画を、動画のリンクを使って紹介してみましょう。LINEやDMで送ったり、SNSに投稿したりするなど、紹介のしかたは自由です。公式アカウント以外の関連動画もOKです。"
     difficulty: 2
     required_artifact_type: TEXT
     max_achievement_count: null
@@ -1238,7 +1238,7 @@ missions:
   - slug: threads-share
     title: Threadsの投稿を紹介・共有しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-anno-threads.svg
-    content: "Threadsでチームみらい関連の良かった投稿を、ほかの人にも届けよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    content: "チームみらいに関連するThreadsの投稿を、ほかの人にも紹介してみましょう。Threadsで感想とともに紹介したり、投稿のリンクをLINEやDMで送ったりするなど、あなたに合った方法でOKです。ほかのSNSでの紹介も歓迎です。"
     difficulty: 2
     required_artifact_type: TEXT
     max_achievement_count: null
@@ -1249,7 +1249,7 @@ missions:
   - slug: note-share
     title: noteの記事を紹介・共有しよう
     icon_url: /img/mission-icons/actionboard_icon_work_20250713_ol_follow-note.svg
-    content: "noteでチームみらい関連の良かった記事を、ほかの人にも届けよう。共有のしかたは自由です。Xで見どころを添えて投稿する、LINEやDMで興味のありそうな友人に送る、など、あなたに合った方法でOK。"
+    content: "読んでよかったチームみらい関連のnote記事を、ほかの人にも紹介してみましょう。記事のリンクをSNSに投稿したり、LINEやDMで送ったりしてみてください。印象に残った内容や感想を添えるのもおすすめです。"
     difficulty: 2
     required_artifact_type: TEXT
     max_achievement_count: null
