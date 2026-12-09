@@ -1257,3 +1257,14 @@ missions:
     is_hidden: false
     artifact_label: 紹介した記事のURLと共有した方法
     ogp_image_url: null
+  - slug: share-ai-interview
+    title: AIインタビューをシェアしよう
+    icon_url: /img/mission-icons/actionboard_icon_work_20261209_ol_share-ai-interview.png
+    content: AIインタビューのサイトのURLをコピーして、友人に送ったり、SNSやオープンチャットに投稿したりしてみましょう！
+    difficulty: 2
+    required_artifact_type: TEXT
+    max_achievement_count: null
+    is_featured: false
+    is_hidden: false
+    artifact_label: 紹介したテーマ名
+    ogp_image_url: null

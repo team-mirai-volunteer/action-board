@@ -77,6 +77,8 @@ category_links:
         sort_no: 220
   - category_slug: share-and-spread
     missions:
+      - mission_slug: share-ai-interview
+        sort_no: 100
       - mission_slug: referral
         sort_no: 400
       - mission_slug: share-manifest-sns
