@@ -148,9 +148,6 @@ mission_main_links:
   - mission_slug: youtube-like
     label: 1億人の事情を開く
     link: https://www.youtube.com/@1okuJP
-  - mission_slug: youtube-like
-    label: YouTubeで「チームみらい」を検索する
-    link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
   - mission_slug: instagram-like
     label: チームみらい公式Instagramを開く
     link: https://www.instagram.com/team_mirai_jp/
@@ -184,9 +181,6 @@ mission_main_links:
   - mission_slug: youtube-comment
     label: 1億人の事情を開く
     link: https://www.youtube.com/@1okuJP
-  - mission_slug: youtube-comment
-    label: YouTubeで「チームみらい」を検索する
-    link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
   - mission_slug: youtube-comment-reaction
     label: 公式YouTubeチャンネルを開く
     link: https://youtube.com/channel/UC72A_x2FKHkJ8Nc2eIzqj8Q
@@ -196,9 +190,6 @@ mission_main_links:
   - mission_slug: youtube-comment-reaction
     label: 1億人の事情を開く
     link: https://www.youtube.com/@1okuJP
-  - mission_slug: youtube-comment-reaction
-    label: YouTubeで「チームみらい」を検索する
-    link: https://www.youtube.com/results?search_query=%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BF%E3%82%89%E3%81%84
   - mission_slug: tiktok-comment
     label: チームみらい公式TikTokを開く
     link: https://www.tiktok.com/@team_mirai_jp
