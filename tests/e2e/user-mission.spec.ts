@@ -117,18 +117,8 @@ test.describe("アクションボード（Web版）のe2eテスト", () => {
     await expect(
       signedInPage.getByRole("combobox", { name: "都道府県" }),
     ).toBeVisible();
-    // 郵便番号
-    await expect(
-      signedInPage.getByText("郵便番号(ハイフンなし半角7桁)"),
-    ).toBeVisible();
-    await expect(
-      signedInPage.getByRole("button", { name: "なぜ郵便番号が必要ですか？" }),
-    ).toBeVisible();
-    await expect(
-      signedInPage.getByRole("textbox", {
-        name: "郵便番号(ハイフンなし半角7桁)",
-      }),
-    ).toBeVisible();
+    await expect(signedInPage.locator('input[name="postcode"]')).toHaveCount(0);
+    await expect(signedInPage.getByText(/郵便番号/)).toHaveCount(0);
     // アカウント
     await expect(
       signedInPage.getByText("X(旧Twitter)のユーザー名"),

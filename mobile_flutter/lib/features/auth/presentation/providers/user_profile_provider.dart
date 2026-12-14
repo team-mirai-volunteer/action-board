@@ -33,7 +33,6 @@ Future<void> saveUserProfile(Ref ref, Map<String, dynamic> params) async {
   final name = params['name'] as String;
   final addressPrefecture = params['addressPrefecture'] as String;
   final dateOfBirth = params['dateOfBirth'] as DateTime;
-  final postcode = params['postcode'] as String;
   final xUsername = params['xUsername'] as String?;
   final avatarUrl = params['avatarUrl'] as String?;
   final supabase = SupabaseConfig.client;
@@ -43,14 +42,17 @@ Future<void> saveUserProfile(Ref ref, Map<String, dynamic> params) async {
     throw Exception('User not authenticated');
   }
 
-  await supabase.from('private_users').insert({
+  // 公開プロフィールの保存後に、登録完了の判定に使う private_users を作成する。
+  await supabase.from('public_user_profiles').upsert({
     'id': user.id,
     'name': name,
     'address_prefecture': addressPrefecture,
-    'date_of_birth': dateOfBirth.toIso8601String().split('T')[0],
-    'postcode': postcode,
     'x_username': xUsername,
-    'avatar_url': avatarUrl,
+    if (avatarUrl != null) 'avatar_url': avatarUrl,
+  });
+  await supabase.from('private_users').upsert({
+    'id': user.id,
+    'date_of_birth': dateOfBirth.toIso8601String().split('T')[0],
   });
 }
 
@@ -67,7 +69,7 @@ Future<UserProfile?> getUserProfile(Ref ref) async {
     // private_users を取得
     final privateUserResponse = await supabase
         .from('private_users')
-        .select('*')
+        .select('date_of_birth')
         .eq('id', user.id)
         .maybeSingle();
     
@@ -85,25 +87,21 @@ Future<UserProfile?> getUserProfile(Ref ref) async {
     // public_user_profiles から公開情報を取得
     final publicUserResponse = await supabase
         .from('public_user_profiles')
-        .select('avatar_url, name')
+        .select('avatar_url, name, address_prefecture, x_username')
         .eq('id', user.id)
         .maybeSingle();
     
     final level = userLevelResponse?['level'] ?? 1;
     final xp = userLevelResponse?['xp'] ?? 0;
-    final avatarUrl = publicUserResponse?['avatar_url'] ?? privateUserResponse['avatar_url'];
-    final displayName = publicUserResponse?['name'] ?? privateUserResponse['name'];
-    
     return UserProfile(
       id: user.id,
       email: user.email ?? '',
-      name: privateUserResponse['name'] ?? '',
-      displayName: displayName,
-      avatarUrl: avatarUrl,
-      addressPrefecture: privateUserResponse['address_prefecture'] ?? '',
+      name: publicUserResponse?['name'] ?? '',
+      displayName: publicUserResponse?['name'] ?? '',
+      avatarUrl: publicUserResponse?['avatar_url'],
+      addressPrefecture: publicUserResponse?['address_prefecture'] ?? '',
       dateOfBirth: DateTime.parse(privateUserResponse['date_of_birth']),
-      postcode: privateUserResponse['postcode'] ?? '',
-      xUsername: privateUserResponse['x_username'],
+      xUsername: publicUserResponse?['x_username'],
       level: level,
       xp: xp,
     );

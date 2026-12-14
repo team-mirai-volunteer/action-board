@@ -71,7 +71,6 @@ export async function createTestUser(
     .insert({
       id: authId,
       date_of_birth: "1990-12-01",
-      postcode: "1000001",
     });
 
   if (insertError) {

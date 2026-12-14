@@ -58,7 +58,6 @@ export default async function ProfileSettingsPage({
           github_username: publicUser?.github_username || null,
           avatar_url: publicUser?.avatar_url || null,
         }}
-        initialPrivateUser={privateUser}
       />
 
       {partyMembership && (

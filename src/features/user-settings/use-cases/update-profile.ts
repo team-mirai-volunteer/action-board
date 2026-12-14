@@ -16,7 +16,6 @@ export type UpdateProfileInput = {
   name: string;
   addressPrefecture: string;
   dateOfBirth: string;
-  postcode: string;
   xUsername?: string;
   githubUsername?: string;
   avatarPath: string | null;
@@ -49,12 +48,6 @@ const updateProfileSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/, {
       message: "生年月日はYYYY-MM-DD形式で入力してください",
     }),
-  postcode: z
-    .string()
-    .nonempty({ message: "郵便番号を入力してください" })
-    .regex(/^\d{7}$/, {
-      message: "郵便番号はハイフンなし7桁で入力してください",
-    }),
   xUsername: z
     .string()
     .max(50, { message: "Xユーザー名は50文字以内で入力してください" })
@@ -76,7 +69,6 @@ export async function updateProfile(
     name: input.name,
     addressPrefecture: input.addressPrefecture,
     dateOfBirth: input.dateOfBirth,
-    postcode: input.postcode,
     xUsername: input.xUsername,
     githubUsername: input.githubUsername,
   });
@@ -93,7 +85,7 @@ export async function updateProfile(
   // 既存ユーザー情報を取得
   const { data: privateUser } = await adminSupabase
     .from("private_users")
-    .select("*")
+    .select("hubspot_contact_id")
     .eq("id", input.userId)
     .single();
 
@@ -107,7 +99,6 @@ export async function updateProfile(
       .insert({
         id: input.userId,
         date_of_birth: validatedData.dateOfBirth,
-        postcode: validatedData.postcode,
         hubspot_contact_id: null,
         updated_at: new Date().toISOString(),
       });
@@ -172,7 +163,6 @@ export async function updateProfile(
       .from("private_users")
       .update({
         date_of_birth: validatedData.dateOfBirth,
-        postcode: validatedData.postcode,
         updated_at: new Date().toISOString(),
       })
       .eq("id", input.userId);

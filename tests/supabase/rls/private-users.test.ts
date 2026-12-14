@@ -52,34 +52,46 @@ describe("private_users テーブルのRLSテスト", () => {
   });
 
   test("認証されたユーザーは自分自身のprivate_usersレコードを更新できる", async () => {
-    const newPostcode = "1234567";
+    const newBirthDate = "1991-01-01";
 
     // ユーザー1が自分のデータを更新
     const { data: updateData, error: updateError } = await user1.client
       .from("private_users")
-      .update({ postcode: newPostcode })
+      .update({ date_of_birth: newBirthDate })
       .eq("id", user1.user.userId)
       .select()
       .single();
 
     expect(updateError).toBeNull();
-    expect(updateData?.postcode).toBe(newPostcode);
+    expect(updateData?.date_of_birth).toBe(newBirthDate);
 
     // 更新が反映されたか確認
     const { data: checkData } = await user1.client
       .from("private_users")
-      .select("postcode")
+      .select("date_of_birth")
       .eq("id", user1.user.userId)
       .single();
 
-    expect(checkData?.postcode).toBe(newPostcode);
+    expect(checkData?.date_of_birth).toBe(newBirthDate);
+  });
+
+  test("旧クライアントの更新でも郵便番号を保存しない", async () => {
+    const { data, error } = await user1.client
+      .from("private_users")
+      .update({ postcode: "1234567", date_of_birth: "1991-01-01" })
+      .eq("id", user1.user.userId)
+      .select("postcode, date_of_birth")
+      .single();
+
+    expect(error).toBeNull();
+    expect(data).toEqual({ postcode: null, date_of_birth: "1991-01-01" });
   });
 
   test("認証されたユーザーは他のユーザーのprivate_usersレコードを更新できない", async () => {
     // ユーザー1がユーザー2のデータを更新しようとする
     const { data: updateData } = await user1.client
       .from("private_users")
-      .update({ postcode: "9876543" })
+      .update({ date_of_birth: "1991-01-01" })
       .eq("id", user2.user.userId);
 
     expect(updateData).toBeNull();
@@ -87,10 +99,10 @@ describe("private_users テーブルのRLSテスト", () => {
     // ユーザー2のデータが変更されていないことを確認（管理者権限で確認）
     const { data: checkData } = await adminClient
       .from("private_users")
-      .select("postcode")
+      .select("date_of_birth")
       .eq("id", user2.user.userId)
       .single();
 
-    expect(checkData?.postcode).toBe("1000001");
+    expect(checkData?.date_of_birth).toBe("1990-12-01");
   });
 });
