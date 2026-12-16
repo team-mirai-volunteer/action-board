@@ -36,7 +36,6 @@ describe("updateProfile ユースケース", () => {
     name: "テスト太郎",
     addressPrefecture: "東京都",
     dateOfBirth: "1990-01-15",
-    postcode: "1000001",
     xUsername: "test_x",
     githubUsername: "test-gh",
     avatarPath: null,
@@ -62,7 +61,7 @@ describe("updateProfile ユースケース", () => {
       .single();
     expect(privateUser).not.toBeNull();
     expect(privateUser!.date_of_birth).toBe("1990-01-15");
-    expect(privateUser!.postcode).toBe("1000001");
+    expect(privateUser!.postcode).toBeNull();
 
     // public_user_profiles が作成されていることを検証
     const { data: publicProfile } = await adminClient
@@ -125,7 +124,6 @@ describe("updateProfile ユースケース", () => {
         name: "更新太郎",
         addressPrefecture: "大阪府",
         dateOfBirth: "1985-06-20",
-        postcode: "5300001",
         xUsername: "updated_x",
         githubUsername: "updated-gh",
         avatarPath: null,
@@ -140,7 +138,7 @@ describe("updateProfile ユースケース", () => {
       .eq("id", userId)
       .single();
     expect(privateUser!.date_of_birth).toBe("1985-06-20");
-    expect(privateUser!.postcode).toBe("5300001");
+    expect(privateUser!.postcode).toBeNull();
 
     // public_user_profiles が更新されていることを検証
     const { data: publicProfile } = await adminClient
@@ -164,32 +162,23 @@ describe("updateProfile ユースケース", () => {
     expect(mail.sentTo.length).toBe(1); // 1回目のみ
   });
 
-  test("バリデーションエラー（無効な郵便番号）", async () => {
-    const { userId, email } = await createAuthUser();
-    const hubspot = new FakeHubSpotClient();
-    const mail = new FakeMailClient();
-
-    const result = await updateProfile(
-      { adminSupabase: adminClient, hubspot, mail },
-      {
-        ...validInput,
-        userId,
-        email,
-        postcode: "123", // 7桁でない
-      },
-    );
-
-    expect(result.success).toBe(false);
-    if (result.success) return;
-    expect(result.error).toContain("郵便番号");
-
-    // DBにデータが作成されていないことを検証
-    const { data: privateUser } = await adminClient
+  test("旧クライアントの登録でも郵便番号を保存しない", async () => {
+    const { userId } = await createAuthUser();
+    const { data, error } = await adminClient
       .from("private_users")
-      .select("id")
-      .eq("id", userId)
-      .maybeSingle();
-    expect(privateUser).toBeNull();
+      .insert({
+        id: userId,
+        date_of_birth: validInput.dateOfBirth,
+        postcode: "1234567",
+      })
+      .select("postcode, date_of_birth")
+      .single();
+
+    expect(error).toBeNull();
+    expect(data).toEqual({
+      postcode: null,
+      date_of_birth: validInput.dateOfBirth,
+    });
   });
 
   test("バリデーションエラー（無効な都道府県）", async () => {

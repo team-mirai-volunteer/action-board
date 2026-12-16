@@ -24,7 +24,6 @@ mixin _$UserProfile {
   String? get avatarUrl => throw _privateConstructorUsedError;
   String get addressPrefecture => throw _privateConstructorUsedError;
   DateTime get dateOfBirth => throw _privateConstructorUsedError;
-  String get postcode => throw _privateConstructorUsedError;
   String? get xUsername => throw _privateConstructorUsedError;
   int get level => throw _privateConstructorUsedError;
   int get xp => throw _privateConstructorUsedError;
@@ -51,7 +50,6 @@ abstract class $UserProfileCopyWith<$Res> {
     String? avatarUrl,
     String addressPrefecture,
     DateTime dateOfBirth,
-    String postcode,
     String? xUsername,
     int level,
     int xp,
@@ -80,7 +78,6 @@ class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
     Object? avatarUrl = freezed,
     Object? addressPrefecture = null,
     Object? dateOfBirth = null,
-    Object? postcode = null,
     Object? xUsername = freezed,
     Object? level = null,
     Object? xp = null,
@@ -115,10 +112,6 @@ class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
                 ? _value.dateOfBirth
                 : dateOfBirth // ignore: cast_nullable_to_non_nullable
                       as DateTime,
-            postcode: null == postcode
-                ? _value.postcode
-                : postcode // ignore: cast_nullable_to_non_nullable
-                      as String,
             xUsername: freezed == xUsername
                 ? _value.xUsername
                 : xUsername // ignore: cast_nullable_to_non_nullable
@@ -154,7 +147,6 @@ abstract class _$$UserProfileImplCopyWith<$Res>
     String? avatarUrl,
     String addressPrefecture,
     DateTime dateOfBirth,
-    String postcode,
     String? xUsername,
     int level,
     int xp,
@@ -182,7 +174,6 @@ class __$$UserProfileImplCopyWithImpl<$Res>
     Object? avatarUrl = freezed,
     Object? addressPrefecture = null,
     Object? dateOfBirth = null,
-    Object? postcode = null,
     Object? xUsername = freezed,
     Object? level = null,
     Object? xp = null,
@@ -217,10 +208,6 @@ class __$$UserProfileImplCopyWithImpl<$Res>
             ? _value.dateOfBirth
             : dateOfBirth // ignore: cast_nullable_to_non_nullable
                   as DateTime,
-        postcode: null == postcode
-            ? _value.postcode
-            : postcode // ignore: cast_nullable_to_non_nullable
-                  as String,
         xUsername: freezed == xUsername
             ? _value.xUsername
             : xUsername // ignore: cast_nullable_to_non_nullable
@@ -249,7 +236,6 @@ class _$UserProfileImpl implements _UserProfile {
     this.avatarUrl,
     required this.addressPrefecture,
     required this.dateOfBirth,
-    required this.postcode,
     this.xUsername,
     required this.level,
     required this.xp,
@@ -270,8 +256,6 @@ class _$UserProfileImpl implements _UserProfile {
   @override
   final DateTime dateOfBirth;
   @override
-  final String postcode;
-  @override
   final String? xUsername;
   @override
   final int level;
@@ -280,7 +264,7 @@ class _$UserProfileImpl implements _UserProfile {
 
   @override
   String toString() {
-    return 'UserProfile(id: $id, email: $email, name: $name, displayName: $displayName, avatarUrl: $avatarUrl, addressPrefecture: $addressPrefecture, dateOfBirth: $dateOfBirth, postcode: $postcode, xUsername: $xUsername, level: $level, xp: $xp)';
+    return 'UserProfile(id: $id, email: $email, name: $name, displayName: $displayName, avatarUrl: $avatarUrl, addressPrefecture: $addressPrefecture, dateOfBirth: $dateOfBirth, xUsername: $xUsername, level: $level, xp: $xp)';
   }
 
   @override
@@ -299,8 +283,6 @@ class _$UserProfileImpl implements _UserProfile {
                 other.addressPrefecture == addressPrefecture) &&
             (identical(other.dateOfBirth, dateOfBirth) ||
                 other.dateOfBirth == dateOfBirth) &&
-            (identical(other.postcode, postcode) ||
-                other.postcode == postcode) &&
             (identical(other.xUsername, xUsername) ||
                 other.xUsername == xUsername) &&
             (identical(other.level, level) || other.level == level) &&
@@ -317,7 +299,6 @@ class _$UserProfileImpl implements _UserProfile {
     avatarUrl,
     addressPrefecture,
     dateOfBirth,
-    postcode,
     xUsername,
     level,
     xp,
@@ -341,7 +322,6 @@ abstract class _UserProfile implements UserProfile {
     final String? avatarUrl,
     required final String addressPrefecture,
     required final DateTime dateOfBirth,
-    required final String postcode,
     final String? xUsername,
     required final int level,
     required final int xp,
@@ -361,8 +341,6 @@ abstract class _UserProfile implements UserProfile {
   String get addressPrefecture;
   @override
   DateTime get dateOfBirth;
-  @override
-  String get postcode;
   @override
   String? get xUsername;
   @override

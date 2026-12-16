@@ -12,7 +12,6 @@ class UserProfile with _$UserProfile {
     String? avatarUrl,
     required String addressPrefecture,
     required DateTime dateOfBirth,
-    required String postcode,
     String? xUsername,
     required int level,
     required int xp,

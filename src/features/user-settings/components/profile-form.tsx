@@ -53,17 +53,12 @@ interface ProfileFormProps {
     github_username?: string | null;
     avatar_url?: string | null;
   } | null;
-  initialPrivateUser: {
-    id?: string;
-    postcode?: string;
-  } | null;
 }
 
 export default function ProfileForm({
   message,
   isNew,
   initialProfile,
-  initialPrivateUser,
 }: ProfileFormProps) {
   const [queryMessage, setQueryMessage] = useState<Message | undefined>(
     message,
@@ -76,10 +71,6 @@ export default function ProfileForm({
   const [avatarPreview, setAvatarPreview] = useState<string | null>(
     initialProfile?.avatar_url ? getAvatarUrl(initialProfile.avatar_url) : null,
   );
-  const [selectedPrefecture, setSelectedPrefecture] = useState<string>(
-    initialProfile?.address_prefecture || "",
-  );
-
   // 生年月日の状態を追加
   const initialDate = initialProfile?.date_of_birth
     ? new Date(initialProfile.date_of_birth)
@@ -351,36 +342,6 @@ export default function ProfileForm({
               name="address_prefecture"
               id="address_prefecture"
               defaultValue={initialProfile?.address_prefecture || ""}
-              required
-              disabled={isPending}
-              onValueChange={setSelectedPrefecture}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="postcode">郵便番号(ハイフンなし半角7桁)</Label>
-            <p className="text-sm text-gray-500">この項目は公開されません</p>
-            {/* 郵便番号が必要な理由の説明エリア（折りたたみ可能） */}
-            <CollapsibleInfo title="なぜ郵便番号が必要ですか？" variant="gray">
-              <p>
-                郵便番号は、ポスティングなど地域別のミッションを適切に届けるために必要です。
-              </p>
-              <p>
-                プライバシーポリシーに従って厳重に管理され、他の目的には使用されません。
-              </p>
-            </CollapsibleInfo>
-            {selectedPrefecture === "海外" && (
-              <p className="text-sm text-red-600">
-                海外在住の方は0000000を入力ください
-              </p>
-            )}
-            <Input
-              id="postcode"
-              name="postcode"
-              type="text"
-              defaultValue={initialPrivateUser?.postcode || ""}
-              placeholder="郵便番号(ハイフンなし半角7桁)"
-              pattern="[0-9]{7}"
-              maxLength={7}
               required
               disabled={isPending}
             />

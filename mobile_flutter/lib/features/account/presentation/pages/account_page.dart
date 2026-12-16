@@ -155,15 +155,6 @@ class AccountPage extends ConsumerWidget {
                           value: profile.addressPrefecture,
                         ),
                         const SizedBox(height: 24),
-                        // 郵便番号
-                        _buildInputField(
-                          context,
-                          label: '郵便番号',
-                          value: profile.postcode,
-                          readOnly: false,
-                          suffixLabel: '※公開されません',
-                        ),
-                        const SizedBox(height: 24),
                         // X（旧Twitter）のユーザー名
                         _buildInputField(
                           context,

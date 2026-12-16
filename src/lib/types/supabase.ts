@@ -790,7 +790,7 @@ export type Database = {
           date_of_birth: string;
           hubspot_contact_id: string | null;
           id: string;
-          postcode: string;
+          postcode: string | null;
           registered_at: string;
           updated_at: string;
         };
@@ -799,7 +799,7 @@ export type Database = {
           date_of_birth: string;
           hubspot_contact_id?: string | null;
           id: string;
-          postcode: string;
+          postcode?: string | null;
           registered_at?: string;
           updated_at?: string;
         };
@@ -808,7 +808,7 @@ export type Database = {
           date_of_birth?: string;
           hubspot_contact_id?: string | null;
           id?: string;
-          postcode?: string;
+          postcode?: string | null;
           registered_at?: string;
           updated_at?: string;
         };
@@ -959,6 +959,21 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      referral_email_hashes: {
+        Row: {
+          created_at: string;
+          email_hash: string;
+        };
+        Insert: {
+          created_at?: string;
+          email_hash: string;
+        };
+        Update: {
+          created_at?: string;
+          email_hash?: string;
+        };
+        Relationships: [];
       };
       residential_poster_placements: {
         Row: {

@@ -23,7 +23,7 @@ final hasUserProfileProvider = AutoDisposeFutureProvider<bool>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef HasUserProfileRef = AutoDisposeFutureProviderRef<bool>;
-String _$saveUserProfileHash() => r'18a35490a18d7f639ca50a0702a1ae0ed1c34934';
+String _$saveUserProfileHash() => r'27a31763e9fa69d9df5b839f909a99e14cac99b2';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -164,7 +164,7 @@ class _SaveUserProfileProviderElement
   Map<String, dynamic> get params => (origin as SaveUserProfileProvider).params;
 }
 
-String _$getUserProfileHash() => r'b97fe5ccb6bd7c10a1da1f04d755f7b8640fc2d8';
+String _$getUserProfileHash() => r'c4f91b6305cb9a50b2c8ff4adf08edacaebc8f58';
 
 /// See also [getUserProfile].
 @ProviderFor(getUserProfile)
