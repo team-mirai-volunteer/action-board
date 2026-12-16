@@ -960,6 +960,21 @@ export type Database = {
           },
         ];
       };
+      referral_email_hashes: {
+        Row: {
+          created_at: string;
+          email_hash: string;
+        };
+        Insert: {
+          created_at?: string;
+          email_hash: string;
+        };
+        Update: {
+          created_at?: string;
+          email_hash?: string;
+        };
+        Relationships: [];
+      };
       residential_poster_placements: {
         Row: {
           address: string | null;
