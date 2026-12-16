@@ -23,24 +23,31 @@ COMMENT ON COLUMN public.referral_email_hashes.email_hash IS '小文字化した
 ALTER TABLE public.referral_email_hashes ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.referral_email_hashes FROM anon, authenticated;
 
--- 2. 既存データをハッシュ化して移す
-INSERT INTO public.referral_email_hashes (email_hash, created_at)
-SELECT
-  encode(sha256(convert_to(lower(text_content), 'UTF8')), 'hex'),
-  min(created_at)
-FROM public.mission_artifacts
-WHERE artifact_type = 'REFERRAL'
-  AND text_content <> 'referral'
-GROUP BY 1
-ON CONFLICT (email_hash) DO NOTHING;
-
--- 3. 成果物側のメールアドレスを消す
-UPDATE public.mission_artifacts
+-- 2. 既存データをハッシュ化して移し、3. 成果物側のメールアドレスを消す
+-- 移す行と消す行がずれないよう、1つの文で同じ行集合（target）を処理する
+WITH target AS (
+  SELECT id, text_content, created_at
+  FROM public.mission_artifacts
+  WHERE artifact_type = 'REFERRAL'
+    AND text_content <> 'referral'
+  FOR UPDATE
+),
+moved AS (
+  INSERT INTO public.referral_email_hashes (email_hash, created_at)
+  SELECT
+    encode(sha256(convert_to(lower(text_content), 'UTF8')), 'hex'),
+    min(created_at)
+  FROM target
+  GROUP BY 1
+  ON CONFLICT (email_hash) DO NOTHING
+)
+UPDATE public.mission_artifacts AS artifact
 SET text_content = 'referral'
-WHERE artifact_type = 'REFERRAL'
-  AND text_content <> 'referral';
+FROM target
+WHERE artifact.id = target.id;
 
 -- 4. 以後、REFERRAL 成果物には固定値しか保存できない
+-- （上の文より後に旧コードがメールアドレスを保存していた場合は、ここで失敗して気づける）
 ALTER TABLE public.mission_artifacts
 ADD CONSTRAINT referral_artifact_has_no_personal_data CHECK (
   artifact_type <> 'REFERRAL' OR text_content = 'referral'

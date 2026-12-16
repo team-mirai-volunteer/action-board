@@ -22,10 +22,9 @@ import {
   signUpAndLoginFormSchema,
 } from "@/lib/validation/auth";
 import {
-  isEmailAlreadyUsedInReferral,
+  claimReferralEmail,
   isValidReferralCode,
   REFERRAL_ARTIFACT_TEXT,
-  recordReferralEmail,
 } from "@/lib/validation/referral";
 import { validateReturnUrl } from "@/lib/validation/url";
 
@@ -533,56 +532,55 @@ async function handleReferralCode(referralCode: string, email: string) {
 
   try {
     // 紹介コードの検証
-    const [isValid, isDuplicate] = await Promise.all([
-      isValidReferralCode(referralCode),
-      isEmailAlreadyUsedInReferral(email),
-    ]);
+    if (!(await isValidReferralCode(referralCode))) return;
 
-    if (isValid && !isDuplicate) {
-      const { data: mission } = await serviceSupabase
-        .from("missions")
-        .select("id")
-        .eq("required_artifact_type", "REFERRAL")
-        .maybeSingle();
+    const { data: mission } = await serviceSupabase
+      .from("missions")
+      .select("id")
+      .eq("required_artifact_type", "REFERRAL")
+      .maybeSingle();
 
-      const { data: referrerRecord } = await serviceSupabase
-        .from("user_referral")
-        .select("user_id")
-        .eq("referral_code", referralCode)
-        .maybeSingle();
+    const { data: referrerRecord } = await serviceSupabase
+      .from("user_referral")
+      .select("user_id")
+      .eq("referral_code", referralCode)
+      .maybeSingle();
 
-      if (mission && referrerRecord?.user_id) {
-        const { data: achievement, error: achievementError } =
-          await serviceSupabase
-            .from("achievements")
-            .insert({
-              user_id: referrerRecord.user_id,
-              mission_id: mission.id,
-              season_id: await getCurrentSeasonId(),
-            })
-            .select("id")
-            .single();
+    if (!mission || !referrerRecord?.user_id) return;
 
-        if (achievement && !achievementError) {
-          await serviceSupabase.from("mission_artifacts").insert({
-            user_id: referrerRecord.user_id,
-            achievement_id: achievement.id,
-            artifact_type: "REFERRAL",
-            // 被紹介者のメールアドレスは成果物に保存しない（紹介者本人が読めるため）
-            text_content: REFERRAL_ARTIFACT_TEXT,
-          });
-          // 重複確認用にはハッシュだけを別テーブルに残す
-          await recordReferralEmail(email);
+    // 達成を作る前に、このメールアドレスでの紹介を確保する。
+    // 記録済み（重複）や記録の失敗なら、達成を作らずに終える
+    if (!(await claimReferralEmail(email))) return;
 
-          // XP付与
-          await grantMissionCompletionXp(
-            referrerRecord.user_id,
-            mission.id,
-            achievement.id,
-          );
-        }
-      }
+    const { data: achievement, error: achievementError } = await serviceSupabase
+      .from("achievements")
+      .insert({
+        user_id: referrerRecord.user_id,
+        mission_id: mission.id,
+        season_id: await getCurrentSeasonId(),
+      })
+      .select("id")
+      .single();
+
+    if (!achievement || achievementError) {
+      console.warn("achievements挿入エラー:", achievementError);
+      return;
     }
+
+    await serviceSupabase.from("mission_artifacts").insert({
+      user_id: referrerRecord.user_id,
+      achievement_id: achievement.id,
+      artifact_type: "REFERRAL",
+      // 被紹介者のメールアドレスは成果物に保存しない（紹介者本人が読めるため）
+      text_content: REFERRAL_ARTIFACT_TEXT,
+    });
+
+    // XP付与
+    await grantMissionCompletionXp(
+      referrerRecord.user_id,
+      mission.id,
+      achievement.id,
+    );
   } catch (error) {
     console.warn("紹介コード処理エラー:", error);
   }

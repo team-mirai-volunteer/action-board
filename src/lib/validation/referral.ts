@@ -27,37 +27,20 @@ export function hashReferralEmail(email: string): string {
   return createHash("sha256").update(email.toLowerCase(), "utf8").digest("hex");
 }
 
-export async function isEmailAlreadyUsedInReferral(
-  email: string,
-): Promise<boolean> {
-  const supabase = await createAdminClient();
-  const { data, error } = await supabase
-    .from("referral_email_hashes")
-    .select("email_hash")
-    .eq("email_hash", hashReferralEmail(email))
-    .maybeSingle();
-
-  if (error) {
-    // 確認できないときは重複扱いにせず、呼び出し側で紹介の記録ごと取りやめる
-    throw new Error(`紹介の重複確認に失敗しました: ${error.message}`);
-  }
-
-  return !!data;
-}
-
 /**
  * 紹介経由で登録したメールアドレスを、重複確認用にハッシュで記録する。
+ * 同じメールアドレスが記録済みなら false を返す（紹介の重複）。
+ * 確認と記録を1回の INSERT で行うので、同時に登録されても二重には数えない。
  */
-export async function recordReferralEmail(email: string): Promise<void> {
+export async function claimReferralEmail(email: string): Promise<boolean> {
   const supabase = await createAdminClient();
   const { error } = await supabase
     .from("referral_email_hashes")
-    .upsert(
-      { email_hash: hashReferralEmail(email) },
-      { onConflict: "email_hash", ignoreDuplicates: true },
-    );
+    .insert({ email_hash: hashReferralEmail(email) });
 
-  if (error) {
-    throw new Error(`紹介の記録に失敗しました: ${error.message}`);
-  }
+  if (!error) return true;
+  // 一意制約違反 = 記録済み
+  if (error.code === "23505") return false;
+
+  throw new Error(`紹介の記録に失敗しました: ${error.message}`);
 }
