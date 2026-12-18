@@ -110,6 +110,22 @@ describe("validateReturnUrl", () => {
     test("復帰(\\r)を含む", () => {
       expect(validateReturnUrl("/path\revil")).toBeNull();
     });
+
+    test("タブを挟んだスラッシュ(/\\t/)を含む", () => {
+      expect(validateReturnUrl("/\t/evil.com")).toBeNull();
+    });
+
+    test("タブを挟んだバックスラッシュ(/\\t\\)を含む", () => {
+      expect(validateReturnUrl("/\t\\evil.com")).toBeNull();
+    });
+
+    test("制御文字(\\u0001)を含む", () => {
+      expect(validateReturnUrl("/path\u0001evil")).toBeNull();
+    });
+
+    test("制御文字(\\u007F)を含む", () => {
+      expect(validateReturnUrl("/path\u007Fevil")).toBeNull();
+    });
   });
 
   describe("長さ制限", () => {
