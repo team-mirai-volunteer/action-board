@@ -109,24 +109,26 @@ describe("poster_boards テーブルのRLSテスト", () => {
   });
 
   describe("UPDATE操作", () => {
-    // 選挙終了後、ボードのステータス更新は止めている
-    // it("認証済みユーザーはボードのステータスを更新できる", async () => {
-    //   const { error } = await testUser.client
-    //     .from("poster_boards")
-    //     .update({ status: "done" })
-    //     .eq("id", testBoardId);
+    it("認証済みユーザーはボードを直接更新できない", async () => {
+      const { data, error } = await testUser.client
+        .from("poster_boards")
+        .update({ status: "done" })
+        .eq("id", testBoardId)
+        .select();
 
-    //   expect(error).toBeNull();
+      // UPDATEポリシーがないため、RLSにより更新対象が0件になる
+      expect(error).toBeNull();
+      expect(data).toEqual([]);
 
-    //   // Verify the update
-    //   const { data } = await adminClient
-    //     .from("poster_boards")
-    //     .select("status")
-    //     .eq("id", testBoardId)
-    //     .single();
+      // Verify the update did not happen
+      const { data: verifyData } = await adminClient
+        .from("poster_boards")
+        .select("status")
+        .eq("id", testBoardId)
+        .single();
 
-    //   expect(data?.status).toBe("done");
-    // });
+      expect(verifyData?.status).toBe("not_yet");
+    });
 
     it("匿名ユーザーはボードを更新できない", async () => {
       const anonClient = getAnonClient();

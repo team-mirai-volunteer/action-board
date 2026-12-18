@@ -17,6 +17,7 @@ import {
 } from "../constants/poster-prefectures";
 import { usePosterBoardFilterOptimized } from "../hooks/use-poster-board-filter-optimized";
 import { getCurrentUserId } from "../loaders/poster-boards-loaders";
+import { createBoardTooltipElement } from "../utils/board-tooltip";
 import {
   createMarkerIconHtml,
   createPieSegments,
@@ -388,14 +389,17 @@ export default function PosterMapWithCluster({
           const isHoverSupported = window.matchMedia("(hover: hover)").matches;
           if (isHoverSupported) {
             // スマホではツールチップを表示しない
-            marker.bindTooltip(
-              `${board.number ? `#${board.number} ` : ""}${board.name}<br/>${board.address}<br/>${board.city}${
-                boardsAtLocation.length > 1
-                  ? `<br><small>※この位置に${boardsAtLocation.length}件のマーカーがあります</small>`
-                  : ""
-              }`,
-              { permanent: false, direction: "top" },
-            );
+            const tooltipElement = createBoardTooltipElement(board);
+            if (boardsAtLocation.length > 1) {
+              tooltipElement.appendChild(document.createElement("br"));
+              const note = document.createElement("small");
+              note.textContent = `※この位置に${boardsAtLocation.length}件のマーカーがあります`;
+              tooltipElement.appendChild(note);
+            }
+            marker.bindTooltip(tooltipElement, {
+              permanent: false,
+              direction: "top",
+            });
           }
 
           // Store board data in marker for cluster icon calculation
