@@ -4,11 +4,11 @@ categories:
     sort_no: 10
     category_kbn: DEFAULT
   - slug: digital-democracy-participate
-    title: デジタル民主主義の場に参加する
+    title: デジタル民主主義のイベントに参加する
     sort_no: 20
     category_kbn: DEFAULT
   - slug: digital-democracy-host
-    title: デジタル民主主義の場を開く
+    title: デジタル民主主義のイベントを開く
     sort_no: 30
     category_kbn: DEFAULT
   - slug: gather-by-area-theme
@@ -36,7 +36,7 @@ categories:
     sort_no: 400
     category_kbn: DEFAULT
   - slug: share-and-spread
-    title: デジタル民主主義の場に誘う・伝える
+    title: デジタル民主主義のイベントに誘う・伝える
     sort_no: 25
     category_kbn: DEFAULT
   - slug: local-activities
