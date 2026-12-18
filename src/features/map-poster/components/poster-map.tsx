@@ -13,6 +13,7 @@ import {
 } from "../constants/poster-prefectures";
 import { usePosterBoardFilter } from "../hooks/use-poster-board-filter";
 import { getCurrentUserId } from "../loaders/poster-boards-loaders";
+import { createBoardTooltipElement } from "../utils/board-tooltip";
 import { PosterBoardFilter } from "./poster-board-filter";
 
 // Fix Leaflet default marker icon issue with Next.js
@@ -153,10 +154,10 @@ export default function PosterMap({
           icon: createMarkerIcon(board.status),
         })
           .addTo(mapRef.current)
-          .bindTooltip(
-            `${board.number ? `#${board.number} ` : ""}${board.name}<br/>${board.address}<br/>${board.city}`,
-            { permanent: false, direction: "top" },
-          )
+          .bindTooltip(createBoardTooltipElement(board), {
+            permanent: false,
+            direction: "top",
+          })
           .on("click", () => onBoardClick(board));
 
         markersRef.current.push(marker);

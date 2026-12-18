@@ -28,8 +28,8 @@ export function validateReturnUrl(
     trimmedUrl.includes("//") ||
     trimmedUrl.includes("\\") ||
     trimmedUrl.includes("%00") ||
-    trimmedUrl.includes("\n") ||
-    trimmedUrl.includes("\r") ||
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: 制御文字の検出が目的
+    /[\u0000-\u001F\u007F]/.test(trimmedUrl) ||
     trimmedUrl.startsWith("javascript:") ||
     trimmedUrl.startsWith("data:") ||
     trimmedUrl.startsWith("vbscript:") ||
@@ -40,10 +40,12 @@ export function validateReturnUrl(
 
   // Only allow relative URLs that start with /
   if (trimmedUrl.startsWith("/")) {
-    // Ensure it's a valid path
+    // Ensure it's a valid path that stays on the same origin
     try {
-      // Check if it's a valid URL path
-      new URL(trimmedUrl, "http://example.com");
+      const base = "http://example.com";
+      if (new URL(trimmedUrl, base).origin !== base) {
+        return null;
+      }
       return trimmedUrl;
     } catch {
       return null;
