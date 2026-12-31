@@ -7,6 +7,9 @@ on:
       - 'supabase/migrations/**'
       - '.github/workflows/check_poster_csv.yaml'
 
+permissions:
+  contents: read
+
 jobs:
   check-csv:
     name: Validate Poster CSV Files
@@ -15,6 +18,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
