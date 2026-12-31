@@ -1,6 +1,5 @@
 import type { TikTokVideoWithStats } from "../types";
 import {
-  aggregateDailyStats,
   countVideosByDate,
   generateDateRange,
   getLatestStats,
@@ -140,76 +139,6 @@ describe("stats-utils", () => {
         expect(result.latest_like_count).toBeNull();
         expect(result.latest_comment_count).toBeNull();
         expect(result.latest_share_count).toBeNull();
-      });
-    });
-  });
-
-  describe("aggregateDailyStats", () => {
-    describe("空配列", () => {
-      it("空のMapを返す", () => {
-        const result = aggregateDailyStats([]);
-        expect(result.size).toBe(0);
-      });
-    });
-
-    describe("1日分", () => {
-      it("1日分の統計が正しく集計される", () => {
-        const data = [
-          { recorded_at: "2025-01-15", view_count: 100, like_count: 10 },
-        ];
-        const result = aggregateDailyStats(data);
-        expect(result.get("2025-01-15")).toEqual({
-          total_views: 100,
-          total_likes: 10,
-        });
-      });
-    });
-
-    describe("複数日", () => {
-      it("日付ごとに正しく集計される", () => {
-        const data = [
-          { recorded_at: "2025-01-15", view_count: 100, like_count: 10 },
-          { recorded_at: "2025-01-16", view_count: 200, like_count: 20 },
-        ];
-        const result = aggregateDailyStats(data);
-        expect(result.size).toBe(2);
-        expect(result.get("2025-01-15")).toEqual({
-          total_views: 100,
-          total_likes: 10,
-        });
-        expect(result.get("2025-01-16")).toEqual({
-          total_views: 200,
-          total_likes: 20,
-        });
-      });
-    });
-
-    describe("null値", () => {
-      it("null値は0として扱われる", () => {
-        const data = [
-          { recorded_at: "2025-01-15", view_count: null, like_count: null },
-          { recorded_at: "2025-01-15", view_count: 100, like_count: null },
-        ];
-        const result = aggregateDailyStats(data);
-        expect(result.get("2025-01-15")).toEqual({
-          total_views: 100,
-          total_likes: 0,
-        });
-      });
-    });
-
-    describe("同日複数レコード", () => {
-      it("同日のレコードが合計される", () => {
-        const data = [
-          { recorded_at: "2025-01-15", view_count: 100, like_count: 10 },
-          { recorded_at: "2025-01-15", view_count: 200, like_count: 20 },
-          { recorded_at: "2025-01-15", view_count: 50, like_count: 5 },
-        ];
-        const result = aggregateDailyStats(data);
-        expect(result.get("2025-01-15")).toEqual({
-          total_views: 350,
-          total_likes: 35,
-        });
       });
     });
   });

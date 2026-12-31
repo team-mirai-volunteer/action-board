@@ -2167,6 +2167,14 @@ export type Database = {
           user_count: number;
         }[];
       };
+      get_tiktok_daily_stats: {
+        Args: { end_before?: string; start_date?: string };
+        Returns: {
+          date: string;
+          total_likes: number;
+          total_views: number;
+        }[];
+      };
       get_top_users_posting_count: {
         Args: { user_ids: string[] };
         Returns: {
@@ -2332,6 +2340,14 @@ export type Database = {
         Returns: {
           email: string;
           id: string;
+        }[];
+      };
+      get_youtube_daily_stats: {
+        Args: { end_before?: string; start_date?: string };
+        Returns: {
+          date: string;
+          total_likes: number;
+          total_views: number;
         }[];
       };
       is_admin: { Args: never; Returns: boolean };

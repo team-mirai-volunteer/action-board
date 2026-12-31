@@ -46,33 +46,6 @@ export function mapVideoToWithStats(
 }
 
 /**
- * 統計レコードを日付ごとにグルーピングして合計する
- */
-export function aggregateDailyStats(
-  data: Array<{
-    recorded_at: string;
-    view_count: number | null;
-    like_count: number | null;
-  }>,
-): Map<string, { total_views: number; total_likes: number }> {
-  const dailyStats = new Map<
-    string,
-    { total_views: number; total_likes: number }
-  >();
-
-  for (const stat of data) {
-    const date = stat.recorded_at;
-    const current = dailyStats.get(date) || { total_views: 0, total_likes: 0 };
-    dailyStats.set(date, {
-      total_views: current.total_views + (stat.view_count ?? 0),
-      total_likes: current.total_likes + (stat.like_count ?? 0),
-    });
-  }
-
-  return dailyStats;
-}
-
-/**
  * published_at配列から日付ごとの投稿数をカウントする
  */
 export function countVideosByDate(

@@ -1,5 +1,10 @@
 import { render, screen, waitFor } from "@testing-library/react";
 
+// 統計ローダーのキャッシュを素通しにする
+jest.mock("next/cache", () => ({
+  unstable_cache: (fn: unknown) => fn,
+}));
+
 // メトリクスサービスのモック
 jest.mock("../services/get-metrics", () => ({
   fetchSupporterData: jest.fn(),
