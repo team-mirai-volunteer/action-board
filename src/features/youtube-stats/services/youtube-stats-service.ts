@@ -14,11 +14,9 @@ import type {
   YouTubeVideoWithStats,
 } from "../types";
 import {
-  aggregateDailyStats,
   aggregateVideosByDate,
   extractLatestStats,
   generateDateRange,
-  mapStatisticsResult,
   sortVideosByMetric,
 } from "../utils/youtube-stats-utils";
 
@@ -66,13 +64,17 @@ export async function getYouTubeVideosWithStats(
     query = query.lt("published_at", endOfDay.toISOString());
   }
 
-  const { data: videos, error } = await query.order("published_at", {
-    ascending: false,
-  });
+  // 統計は最新の1件だけ取得する（全履歴を読むとDisk IOが大きいため）
+  const { data: videos, error } = await query
+    .order("published_at", { ascending: false })
+    .order("recorded_at", {
+      referencedTable: "youtube_video_stats",
+      ascending: false,
+    })
+    .limit(1, { referencedTable: "youtube_video_stats" });
 
   if (error) {
-    console.error("Failed to fetch YouTube videos:", error);
-    return [];
+    throw new Error(`Failed to fetch YouTube videos: ${error.message}`);
   }
 
   // 各動画の最新統計を取得して整形
@@ -116,8 +118,7 @@ export async function getYouTubeVideoCount(
   const { count, error } = await query;
 
   if (error) {
-    console.error("Failed to fetch YouTube video count:", error);
-    return 0;
+    throw new Error(`Failed to fetch YouTube video count: ${error.message}`);
   }
 
   return count || 0;
@@ -161,16 +162,16 @@ export async function getYouTubeStatsSummary(
     query = query.lt("published_at", endOfDay.toISOString());
   }
 
-  const { data: videos, error } = await query;
+  // 日次増加数の計算に必要なのは最新・前日・前々日のみ（統計は1動画につき1日1件）
+  const { data: videos, error } = await query
+    .order("recorded_at", {
+      referencedTable: "youtube_video_stats",
+      ascending: false,
+    })
+    .limit(3, { referencedTable: "youtube_video_stats" });
 
   if (error) {
-    console.error("Failed to fetch YouTube stats summary:", error);
-    return {
-      totalVideos: 0,
-      totalViews: 0,
-      totalLikes: 0,
-      totalComments: 0,
-    };
+    throw new Error(`Failed to fetch YouTube stats summary: ${error.message}`);
   }
 
   let totalLikes = 0;
@@ -264,48 +265,25 @@ export async function getOverallStatsHistory(
 ): Promise<OverallStatsHistoryItem[]> {
   const supabase = await createAdminClient();
 
-  // JOINを使って1つのクエリで取得（URI too long エラーを回避）
-  let query = supabase
-    .from("youtube_video_stats")
-    .select(
-      `
-      recorded_at,
-      view_count,
-      like_count,
-      youtube_videos!inner(
-        published_at,
-        is_active
-      )
-    `,
-    )
-    .eq("youtube_videos.is_active", true)
-    .order("recorded_at", { ascending: true });
-
-  // 動画の公開日でフィルター
-  if (startDate) {
-    query = query.gte("youtube_videos.published_at", startDate.toISOString());
-  }
+  // 終了日は翌日の0時までを含める
+  let endBefore: Date | undefined;
   if (endDate) {
-    const endOfDay = new Date(endDate);
-    endOfDay.setDate(endOfDay.getDate() + 1);
-    query = query.lt("youtube_videos.published_at", endOfDay.toISOString());
+    endBefore = new Date(endDate);
+    endBefore.setDate(endBefore.getDate() + 1);
   }
 
-  const { data, error } = await query;
+  const { data, error } = await supabase.rpc("get_youtube_daily_stats", {
+    start_date: startDate?.toISOString(),
+    end_before: endBefore?.toISOString(),
+  });
 
   if (error) {
-    console.error("Failed to fetch overall stats history:", error);
-    return [];
+    throw new Error(`Failed to fetch overall stats history: ${error.message}`);
   }
 
-  // 日別に集計
-  const dailyStats = aggregateDailyStats(data || []);
-
-  // 配列に変換して本日以降のデータを除外
+  // 本日以降のデータを除外
   const { filterBeforeToday } = await import("@/lib/utils/date-utils");
-  const result = mapStatisticsResult(dailyStats);
-
-  return filterBeforeToday(result);
+  return filterBeforeToday(data ?? []);
 }
 
 /**
@@ -337,8 +315,7 @@ export async function getVideoCountByDate(
   const { data, error } = await query;
 
   if (error) {
-    console.error("Failed to fetch video count by date:", error);
-    return [];
+    throw new Error(`Failed to fetch video count by date: ${error.message}`);
   }
 
   // 日別に集計

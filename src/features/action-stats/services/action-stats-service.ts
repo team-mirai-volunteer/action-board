@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createClient } from "@/lib/supabase/client";
+import { createAdminClient } from "@/lib/supabase/adminClient";
 import type {
   ActionStatsSummary,
   DailyActionItem,
@@ -22,7 +22,7 @@ export async function getActionStatsSummary(
   startDate?: Date,
   endDate?: Date,
 ): Promise<ActionStatsSummary> {
-  const supabase = createClient();
+  const supabase = await createAdminClient();
 
   const { data, error } = await supabase.rpc("get_action_stats_summary", {
     start_date: startDate?.toISOString(),
@@ -30,11 +30,7 @@ export async function getActionStatsSummary(
   });
 
   if (error) {
-    console.error("Failed to fetch action stats summary:", error);
-    return {
-      totalActions: 0,
-      activeUsers: 0,
-    };
+    throw new Error(`Failed to fetch action stats summary: ${error.message}`);
   }
 
   return transformActionStatsResult(data?.[0]);
@@ -50,7 +46,7 @@ export async function getDailyActionHistory(
   startDate?: Date,
   endDate?: Date,
 ): Promise<DailyActionItem[]> {
-  const supabase = createClient();
+  const supabase = await createAdminClient();
 
   const { data, error } = await supabase.rpc("get_daily_action_history", {
     start_date: startDate?.toISOString(),
@@ -58,8 +54,7 @@ export async function getDailyActionHistory(
   });
 
   if (error) {
-    console.error("Failed to fetch daily action history:", error);
-    return [];
+    throw new Error(`Failed to fetch daily action history: ${error.message}`);
   }
 
   // 本日以降のデータを除外
@@ -81,7 +76,7 @@ export async function getDailyActiveUsersHistory(
   startDate?: Date,
   endDate?: Date,
 ): Promise<DailyActiveUsersItem[]> {
-  const supabase = createClient();
+  const supabase = await createAdminClient();
 
   const { data, error } = await supabase.rpc("get_daily_active_users_history", {
     start_date: startDate?.toISOString(),
@@ -89,8 +84,9 @@ export async function getDailyActiveUsersHistory(
   });
 
   if (error) {
-    console.error("Failed to fetch daily active users history:", error);
-    return [];
+    throw new Error(
+      `Failed to fetch daily active users history: ${error.message}`,
+    );
   }
 
   // 本日以降のデータを除外
@@ -114,7 +110,7 @@ export async function getMissionActionRanking(
   endDate?: Date,
   limit = 20,
 ): Promise<MissionActionRanking[]> {
-  const supabase = createClient();
+  const supabase = await createAdminClient();
 
   const { data, error } = await supabase.rpc("get_mission_action_ranking", {
     start_date: startDate?.toISOString(),
@@ -123,8 +119,7 @@ export async function getMissionActionRanking(
   });
 
   if (error) {
-    console.error("Failed to fetch mission action ranking:", error);
-    return [];
+    throw new Error(`Failed to fetch mission action ranking: ${error.message}`);
   }
 
   return mapMissionRankingResults(data ?? []);

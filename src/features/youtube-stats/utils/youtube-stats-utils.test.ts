@@ -4,11 +4,9 @@ import type {
   YouTubeVideoWithStats,
 } from "../types";
 import {
-  aggregateDailyStats,
   aggregateVideosByDate,
   extractLatestStats,
   generateDateRange,
-  mapStatisticsResult,
   sortVideosByMetric,
   type VideoWithStatsRelation,
 } from "./youtube-stats-utils";
@@ -196,66 +194,6 @@ describe("sortVideosByMetric", () => {
     const original = [...videos];
     sortVideosByMetric(videos, "view_count");
     expect(videos).toEqual(original);
-  });
-});
-
-describe("aggregateDailyStats", () => {
-  it("should aggregate stats by date", () => {
-    const data = [
-      { recorded_at: "2026-01-10", view_count: 100, like_count: 10 },
-      { recorded_at: "2026-01-10", view_count: 200, like_count: 20 },
-      { recorded_at: "2026-01-11", view_count: 50, like_count: 5 },
-    ];
-
-    const result = aggregateDailyStats(data);
-    expect(result.get("2026-01-10")).toEqual({
-      total_views: 300,
-      total_likes: 30,
-    });
-    expect(result.get("2026-01-11")).toEqual({
-      total_views: 50,
-      total_likes: 5,
-    });
-  });
-
-  it("should handle null values as 0", () => {
-    const data = [
-      { recorded_at: "2026-01-10", view_count: null, like_count: null },
-      { recorded_at: "2026-01-10", view_count: 100, like_count: 10 },
-    ];
-
-    const result = aggregateDailyStats(data);
-    expect(result.get("2026-01-10")).toEqual({
-      total_views: 100,
-      total_likes: 10,
-    });
-  });
-
-  it("should return empty map for empty input", () => {
-    const result = aggregateDailyStats([]);
-    expect(result.size).toBe(0);
-  });
-});
-
-describe("mapStatisticsResult", () => {
-  it("should convert map to sorted array", () => {
-    const map = new Map<string, { total_views: number; total_likes: number }>();
-    map.set("2026-01-12", { total_views: 300, total_likes: 30 });
-    map.set("2026-01-10", { total_views: 100, total_likes: 10 });
-    map.set("2026-01-11", { total_views: 200, total_likes: 20 });
-
-    const result = mapStatisticsResult(map);
-    expect(result).toEqual([
-      { date: "2026-01-10", total_views: 100, total_likes: 10 },
-      { date: "2026-01-11", total_views: 200, total_likes: 20 },
-      { date: "2026-01-12", total_views: 300, total_likes: 30 },
-    ]);
-  });
-
-  it("should return empty array for empty map", () => {
-    const map = new Map<string, { total_views: number; total_likes: number }>();
-    const result = mapStatisticsResult(map);
-    expect(result).toEqual([]);
   });
 });
 
