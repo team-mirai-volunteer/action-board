@@ -1,5 +1,4 @@
 import type {
-  OverallStatsHistoryItem,
   SortType,
   VideoCountByDateItem,
   YouTubeVideoWithStats,
@@ -68,48 +67,6 @@ export function sortVideosByMetric(
         );
     }
   });
-}
-
-/**
- * youtube_video_statsデータを日別に集計する
- */
-export function aggregateDailyStats(
-  data: {
-    recorded_at: string;
-    view_count: number | null;
-    like_count: number | null;
-  }[],
-): Map<string, { total_views: number; total_likes: number }> {
-  const dailyStats = new Map<
-    string,
-    { total_views: number; total_likes: number }
-  >();
-
-  for (const stat of data) {
-    const date = stat.recorded_at;
-    const current = dailyStats.get(date) || { total_views: 0, total_likes: 0 };
-    dailyStats.set(date, {
-      total_views: current.total_views + (stat.view_count ?? 0),
-      total_likes: current.total_likes + (stat.like_count ?? 0),
-    });
-  }
-
-  return dailyStats;
-}
-
-/**
- * Map→配列変換し、日付昇順ソートする
- */
-export function mapStatisticsResult(
-  map: Map<string, { total_views: number; total_likes: number }>,
-): OverallStatsHistoryItem[] {
-  return Array.from(map.entries())
-    .map(([date, stats]) => ({
-      date,
-      total_views: stats.total_views,
-      total_likes: stats.total_likes,
-    }))
-    .sort((a, b) => a.date.localeCompare(b.date));
 }
 
 /**

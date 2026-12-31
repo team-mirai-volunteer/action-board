@@ -14,7 +14,6 @@ import type {
   VideoCountByDateItem,
 } from "../types";
 import {
-  aggregateDailyStats,
   countVideosByDate,
   generateDateRange,
   getLatestStats,
@@ -64,13 +63,17 @@ export async function getTikTokVideosWithStats(
     query = query.lt("published_at", endOfDay.toISOString());
   }
 
-  const { data: videos, error } = await query.order("published_at", {
-    ascending: false,
-  });
+  // 統計は最新の1件だけ取得する（全履歴を読むとDisk IOが大きいため）
+  const { data: videos, error } = await query
+    .order("published_at", { ascending: false })
+    .order("recorded_at", {
+      referencedTable: "tiktok_video_stats",
+      ascending: false,
+    })
+    .limit(1, { referencedTable: "tiktok_video_stats" });
 
   if (error) {
-    console.error("Failed to fetch TikTok videos:", error);
-    return [];
+    throw new Error(`Failed to fetch TikTok videos: ${error.message}`);
   }
 
   const videosWithStats: TikTokVideoWithStats[] = (videos || []).map((video) =>
@@ -133,8 +136,7 @@ export async function getTikTokVideoCount(
   const { count, error } = await query;
 
   if (error) {
-    console.error("Failed to fetch TikTok video count:", error);
-    return 0;
+    throw new Error(`Failed to fetch TikTok video count: ${error.message}`);
   }
 
   return count || 0;
@@ -178,17 +180,16 @@ export async function getTikTokStatsSummary(
     query = query.lt("published_at", endOfDay.toISOString());
   }
 
-  const { data: videos, error } = await query;
+  // 日次増加数の計算に必要なのは最新・前日・前々日のみ（統計は1動画につき1日1件）
+  const { data: videos, error } = await query
+    .order("recorded_at", {
+      referencedTable: "tiktok_video_stats",
+      ascending: false,
+    })
+    .limit(3, { referencedTable: "tiktok_video_stats" });
 
   if (error) {
-    console.error("Failed to fetch TikTok stats summary:", error);
-    return {
-      totalVideos: 0,
-      totalViews: 0,
-      totalLikes: 0,
-      totalComments: 0,
-      totalShares: 0,
-    };
+    throw new Error(`Failed to fetch TikTok stats summary: ${error.message}`);
   }
 
   let totalLikes = 0;
@@ -281,53 +282,25 @@ export async function getOverallStatsHistory(
 ): Promise<OverallStatsHistoryItem[]> {
   const supabase = await createAdminClient();
 
-  // JOINを使って1つのクエリで取得（URI too long エラーを回避）
-  let query = supabase
-    .from("tiktok_video_stats")
-    .select(
-      `
-      recorded_at,
-      view_count,
-      like_count,
-      tiktok_videos!inner(
-        published_at,
-        is_active
-      )
-    `,
-    )
-    .eq("tiktok_videos.is_active", true)
-    .order("recorded_at", { ascending: true });
-
-  // 動画の公開日でフィルター
-  if (startDate) {
-    query = query.gte("tiktok_videos.published_at", startDate.toISOString());
-  }
+  // 終了日は翌日の0時までを含める
+  let endBefore: Date | undefined;
   if (endDate) {
-    const endOfDay = new Date(endDate);
-    endOfDay.setDate(endOfDay.getDate() + 1);
-    query = query.lt("tiktok_videos.published_at", endOfDay.toISOString());
+    endBefore = new Date(endDate);
+    endBefore.setDate(endBefore.getDate() + 1);
   }
 
-  const { data, error } = await query;
+  const { data, error } = await supabase.rpc("get_tiktok_daily_stats", {
+    start_date: startDate?.toISOString(),
+    end_before: endBefore?.toISOString(),
+  });
 
   if (error) {
-    console.error("Failed to fetch overall stats history:", error);
-    return [];
+    throw new Error(`Failed to fetch overall stats history: ${error.message}`);
   }
 
-  const dailyStats = aggregateDailyStats(data || []);
-
-  // 配列に変換して本日以降のデータを除外
+  // 本日以降のデータを除外
   const { filterBeforeToday } = await import("@/lib/utils/date-utils");
-  const result = Array.from(dailyStats.entries())
-    .map(([date, stats]) => ({
-      date,
-      total_views: stats.total_views,
-      total_likes: stats.total_likes,
-    }))
-    .sort((a, b) => a.date.localeCompare(b.date));
-
-  return filterBeforeToday(result);
+  return filterBeforeToday(data ?? []);
 }
 
 /**
@@ -359,8 +332,7 @@ export async function getVideoCountByDate(
   const { data, error } = await query;
 
   if (error) {
-    console.error("Failed to fetch video count by date:", error);
-    return [];
+    throw new Error(`Failed to fetch video count by date: ${error.message}`);
   }
 
   const dailyCount = countVideosByDate(
